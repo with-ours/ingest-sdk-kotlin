@@ -1435,6 +1435,7 @@ private constructor(
         private val gadCampaignid: JsonField<String>,
         private val gadSource: JsonField<String>,
         private val gbraid: JsonField<String>,
+        private val gcRefId: JsonField<String>,
         private val gclid: JsonField<String>,
         private val graid: JsonField<String>,
         private val grclid: JsonField<String>,
@@ -1444,6 +1445,9 @@ private constructor(
         private val ip: JsonField<String>,
         private val irclickid: JsonField<String>,
         private val isBot: JsonField<IsBot>,
+        private val katalysOfferId: JsonField<String>,
+        private val katalysPublisherId: JsonField<String>,
+        private val katalysTransactionId: JsonField<String>,
         private val liFatId: JsonField<String>,
         private val msclkid: JsonField<String>,
         private val ndclid: JsonField<String>,
@@ -1460,6 +1464,7 @@ private constructor(
         private val receivedAt: JsonField<String>,
         private val referrer: JsonField<String>,
         private val referringDomain: JsonField<String>,
+        private val renshuUid: JsonField<String>,
         private val sacid: JsonField<String>,
         private val sccid: JsonField<String>,
         private val screenHeight: JsonField<Double>,
@@ -1584,6 +1589,9 @@ private constructor(
             @ExcludeMissing
             gadSource: JsonField<String> = JsonMissing.of(),
             @JsonProperty("gbraid") @ExcludeMissing gbraid: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("gc_ref_id")
+            @ExcludeMissing
+            gcRefId: JsonField<String> = JsonMissing.of(),
             @JsonProperty("gclid") @ExcludeMissing gclid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("graid") @ExcludeMissing graid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("grclid") @ExcludeMissing grclid: JsonField<String> = JsonMissing.of(),
@@ -1595,6 +1603,15 @@ private constructor(
             @ExcludeMissing
             irclickid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("is_bot") @ExcludeMissing isBot: JsonField<IsBot> = JsonMissing.of(),
+            @JsonProperty("katalys_offer_id")
+            @ExcludeMissing
+            katalysOfferId: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("katalys_publisher_id")
+            @ExcludeMissing
+            katalysPublisherId: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("katalys_transaction_id")
+            @ExcludeMissing
+            katalysTransactionId: JsonField<String> = JsonMissing.of(),
             @JsonProperty("li_fat_id")
             @ExcludeMissing
             liFatId: JsonField<String> = JsonMissing.of(),
@@ -1627,6 +1644,9 @@ private constructor(
             @JsonProperty("referring_domain")
             @ExcludeMissing
             referringDomain: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("renshu_uid")
+            @ExcludeMissing
+            renshuUid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("sacid") @ExcludeMissing sacid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("sccid") @ExcludeMissing sccid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("screen_height")
@@ -1717,6 +1737,7 @@ private constructor(
             gadCampaignid,
             gadSource,
             gbraid,
+            gcRefId,
             gclid,
             graid,
             grclid,
@@ -1726,6 +1747,9 @@ private constructor(
             ip,
             irclickid,
             isBot,
+            katalysOfferId,
+            katalysPublisherId,
+            katalysTransactionId,
             liFatId,
             msclkid,
             ndclid,
@@ -1742,6 +1766,7 @@ private constructor(
             receivedAt,
             referrer,
             referringDomain,
+            renshuUid,
             sacid,
             sccid,
             screenHeight,
@@ -2154,6 +2179,17 @@ private constructor(
         fun gbraid(): String? = gbraid.getNullable("gbraid")
 
         /**
+         * The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter. Advertisers
+         * add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs. Sent as `ref_id` on
+         * Growth Channel postbacks. Ex: gc_ref_abc123 Leading and trailing whitespace is removed
+         * before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun gcRefId(): String? = gcRefId.getNullable("gc_ref_id")
+
+        /**
          * The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed before
          * validation.
          *
@@ -2233,6 +2269,38 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun isBot(): IsBot? = isBot.getNullable("is_bot")
+
+        /**
+         * The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter under this
+         * name only when the link also carries `publisher_id`. Ex: 1001 Leading and trailing
+         * whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysOfferId(): String? = katalysOfferId.getNullable("katalys_offer_id")
+
+        /**
+         * The Katalys publisher (affiliate) ID, captured from the `publisher_id` landing-page
+         * parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002 Leading and trailing
+         * whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysPublisherId(): String? = katalysPublisherId.getNullable("katalys_publisher_id")
+
+        /**
+         * The Katalys click (transaction) ID. The Web SDK stores the `transaction_id` landing-page
+         * parameter under this name only when the link also carries `publisher_id`, so another
+         * network's `transaction_id` is not captured. Ex: ka_tx_abc123 Leading and trailing
+         * whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysTransactionId(): String? =
+            katalysTransactionId.getNullable("katalys_transaction_id")
 
         /**
          * The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is removed before
@@ -2379,6 +2447,16 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun referringDomain(): String? = referringDomain.getNullable("referring_domain")
+
+        /**
+         * The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under this name.
+         * Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and trailing whitespace is
+         * removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun renshuUid(): String? = renshuUid.getNullable("renshu_uid")
 
         /**
          * The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is removed
@@ -2960,6 +3038,13 @@ private constructor(
         @JsonProperty("gbraid") @ExcludeMissing fun _gbraid(): JsonField<String> = gbraid
 
         /**
+         * Returns the raw JSON value of [gcRefId].
+         *
+         * Unlike [gcRefId], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("gc_ref_id") @ExcludeMissing fun _gcRefId(): JsonField<String> = gcRefId
+
+        /**
          * Returns the raw JSON value of [gclid].
          *
          * Unlike [gclid], this method doesn't throw if the JSON field has an unexpected type.
@@ -3021,6 +3106,36 @@ private constructor(
          * Unlike [isBot], this method doesn't throw if the JSON field has an unexpected type.
          */
         @JsonProperty("is_bot") @ExcludeMissing fun _isBot(): JsonField<IsBot> = isBot
+
+        /**
+         * Returns the raw JSON value of [katalysOfferId].
+         *
+         * Unlike [katalysOfferId], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("katalys_offer_id")
+        @ExcludeMissing
+        fun _katalysOfferId(): JsonField<String> = katalysOfferId
+
+        /**
+         * Returns the raw JSON value of [katalysPublisherId].
+         *
+         * Unlike [katalysPublisherId], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("katalys_publisher_id")
+        @ExcludeMissing
+        fun _katalysPublisherId(): JsonField<String> = katalysPublisherId
+
+        /**
+         * Returns the raw JSON value of [katalysTransactionId].
+         *
+         * Unlike [katalysTransactionId], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("katalys_transaction_id")
+        @ExcludeMissing
+        fun _katalysTransactionId(): JsonField<String> = katalysTransactionId
 
         /**
          * Returns the raw JSON value of [liFatId].
@@ -3138,6 +3253,13 @@ private constructor(
         @JsonProperty("referring_domain")
         @ExcludeMissing
         fun _referringDomain(): JsonField<String> = referringDomain
+
+        /**
+         * Returns the raw JSON value of [renshuUid].
+         *
+         * Unlike [renshuUid], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("renshu_uid") @ExcludeMissing fun _renshuUid(): JsonField<String> = renshuUid
 
         /**
          * Returns the raw JSON value of [sacid].
@@ -3404,6 +3526,7 @@ private constructor(
             private var gadCampaignid: JsonField<String> = JsonMissing.of()
             private var gadSource: JsonField<String> = JsonMissing.of()
             private var gbraid: JsonField<String> = JsonMissing.of()
+            private var gcRefId: JsonField<String> = JsonMissing.of()
             private var gclid: JsonField<String> = JsonMissing.of()
             private var graid: JsonField<String> = JsonMissing.of()
             private var grclid: JsonField<String> = JsonMissing.of()
@@ -3413,6 +3536,9 @@ private constructor(
             private var ip: JsonField<String> = JsonMissing.of()
             private var irclickid: JsonField<String> = JsonMissing.of()
             private var isBot: JsonField<IsBot> = JsonMissing.of()
+            private var katalysOfferId: JsonField<String> = JsonMissing.of()
+            private var katalysPublisherId: JsonField<String> = JsonMissing.of()
+            private var katalysTransactionId: JsonField<String> = JsonMissing.of()
             private var liFatId: JsonField<String> = JsonMissing.of()
             private var msclkid: JsonField<String> = JsonMissing.of()
             private var ndclid: JsonField<String> = JsonMissing.of()
@@ -3429,6 +3555,7 @@ private constructor(
             private var receivedAt: JsonField<String> = JsonMissing.of()
             private var referrer: JsonField<String> = JsonMissing.of()
             private var referringDomain: JsonField<String> = JsonMissing.of()
+            private var renshuUid: JsonField<String> = JsonMissing.of()
             private var sacid: JsonField<String> = JsonMissing.of()
             private var sccid: JsonField<String> = JsonMissing.of()
             private var screenHeight: JsonField<Double> = JsonMissing.of()
@@ -3499,6 +3626,7 @@ private constructor(
                 gadCampaignid = defaultProperties.gadCampaignid
                 gadSource = defaultProperties.gadSource
                 gbraid = defaultProperties.gbraid
+                gcRefId = defaultProperties.gcRefId
                 gclid = defaultProperties.gclid
                 graid = defaultProperties.graid
                 grclid = defaultProperties.grclid
@@ -3508,6 +3636,9 @@ private constructor(
                 ip = defaultProperties.ip
                 irclickid = defaultProperties.irclickid
                 isBot = defaultProperties.isBot
+                katalysOfferId = defaultProperties.katalysOfferId
+                katalysPublisherId = defaultProperties.katalysPublisherId
+                katalysTransactionId = defaultProperties.katalysTransactionId
                 liFatId = defaultProperties.liFatId
                 msclkid = defaultProperties.msclkid
                 ndclid = defaultProperties.ndclid
@@ -3524,6 +3655,7 @@ private constructor(
                 receivedAt = defaultProperties.receivedAt
                 referrer = defaultProperties.referrer
                 referringDomain = defaultProperties.referringDomain
+                renshuUid = defaultProperties.renshuUid
                 sacid = defaultProperties.sacid
                 sccid = defaultProperties.sccid
                 screenHeight = defaultProperties.screenHeight
@@ -4247,6 +4379,23 @@ private constructor(
             fun gbraid(gbraid: JsonField<String>) = apply { this.gbraid = gbraid }
 
             /**
+             * The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
+             * Advertisers add `?gc_ref_id={TRACKING_ID}` to their Growth Channel landing URLs. Sent
+             * as `ref_id` on Growth Channel postbacks. Ex: gc_ref_abc123 Leading and trailing
+             * whitespace is removed before validation.
+             */
+            fun gcRefId(gcRefId: String?) = gcRefId(JsonField.ofNullable(gcRefId))
+
+            /**
+             * Sets [Builder.gcRefId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.gcRefId] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun gcRefId(gcRefId: JsonField<String>) = apply { this.gcRefId = gcRefId }
+
+            /**
              * The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed before
              * validation.
              */
@@ -4399,6 +4548,64 @@ private constructor(
 
             /** Alias for calling [isBot] with `IsBot.ofUnionMember4(unionMember4)`. */
             fun isBot(unionMember4: IsBot.UnionMember4) = isBot(IsBot.ofUnionMember4(unionMember4))
+
+            /**
+             * The Katalys offer ID. The Web SDK stores the `offer_id` landing-page parameter under
+             * this name only when the link also carries `publisher_id`. Ex: 1001 Leading and
+             * trailing whitespace is removed before validation.
+             */
+            fun katalysOfferId(katalysOfferId: String?) =
+                katalysOfferId(JsonField.ofNullable(katalysOfferId))
+
+            /**
+             * Sets [Builder.katalysOfferId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysOfferId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun katalysOfferId(katalysOfferId: JsonField<String>) = apply {
+                this.katalysOfferId = katalysOfferId
+            }
+
+            /**
+             * The Katalys publisher (affiliate) ID, captured from the `publisher_id` landing-page
+             * parameter on Katalys links. Sent to Katalys as `aff_id`. Ex: 2002 Leading and
+             * trailing whitespace is removed before validation.
+             */
+            fun katalysPublisherId(katalysPublisherId: String?) =
+                katalysPublisherId(JsonField.ofNullable(katalysPublisherId))
+
+            /**
+             * Sets [Builder.katalysPublisherId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysPublisherId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun katalysPublisherId(katalysPublisherId: JsonField<String>) = apply {
+                this.katalysPublisherId = katalysPublisherId
+            }
+
+            /**
+             * The Katalys click (transaction) ID. The Web SDK stores the `transaction_id`
+             * landing-page parameter under this name only when the link also carries
+             * `publisher_id`, so another network's `transaction_id` is not captured. Ex:
+             * ka_tx_abc123 Leading and trailing whitespace is removed before validation.
+             */
+            fun katalysTransactionId(katalysTransactionId: String?) =
+                katalysTransactionId(JsonField.ofNullable(katalysTransactionId))
+
+            /**
+             * Sets [Builder.katalysTransactionId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysTransactionId] with a well-typed [String]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun katalysTransactionId(katalysTransactionId: JsonField<String>) = apply {
+                this.katalysTransactionId = katalysTransactionId
+            }
 
             /**
              * The LinkedIn Click ID. Ex: li_fat_id123 Leading and trailing whitespace is removed
@@ -4652,6 +4859,22 @@ private constructor(
             fun referringDomain(referringDomain: JsonField<String>) = apply {
                 this.referringDomain = referringDomain
             }
+
+            /**
+             * The Renshu click ID. The Web SDK stores the `uid` landing-page parameter under this
+             * name. Sent as `uid` on Renshu postbacks. Ex: rs_click_abc123 Leading and trailing
+             * whitespace is removed before validation.
+             */
+            fun renshuUid(renshuUid: String?) = renshuUid(JsonField.ofNullable(renshuUid))
+
+            /**
+             * Sets [Builder.renshuUid] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.renshuUid] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun renshuUid(renshuUid: JsonField<String>) = apply { this.renshuUid = renshuUid }
 
             /**
              * The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is removed
@@ -5147,6 +5370,7 @@ private constructor(
                     gadCampaignid,
                     gadSource,
                     gbraid,
+                    gcRefId,
                     gclid,
                     graid,
                     grclid,
@@ -5156,6 +5380,9 @@ private constructor(
                     ip,
                     irclickid,
                     isBot,
+                    katalysOfferId,
+                    katalysPublisherId,
+                    katalysTransactionId,
                     liFatId,
                     msclkid,
                     ndclid,
@@ -5172,6 +5399,7 @@ private constructor(
                     receivedAt,
                     referrer,
                     referringDomain,
+                    renshuUid,
                     sacid,
                     sccid,
                     screenHeight,
@@ -5259,6 +5487,7 @@ private constructor(
             gadCampaignid()
             gadSource()
             gbraid()
+            gcRefId()
             gclid()
             graid()
             grclid()
@@ -5268,6 +5497,9 @@ private constructor(
             ip()
             irclickid()
             isBot()?.validate()
+            katalysOfferId()
+            katalysPublisherId()
+            katalysTransactionId()
             liFatId()
             msclkid()
             ndclid()
@@ -5284,6 +5516,7 @@ private constructor(
             receivedAt()
             referrer()
             referringDomain()
+            renshuUid()
             sacid()
             sccid()
             screenHeight()
@@ -5369,6 +5602,7 @@ private constructor(
                 (if (gadCampaignid.asKnown() == null) 0 else 1) +
                 (if (gadSource.asKnown() == null) 0 else 1) +
                 (if (gbraid.asKnown() == null) 0 else 1) +
+                (if (gcRefId.asKnown() == null) 0 else 1) +
                 (if (gclid.asKnown() == null) 0 else 1) +
                 (if (graid.asKnown() == null) 0 else 1) +
                 (if (grclid.asKnown() == null) 0 else 1) +
@@ -5378,6 +5612,9 @@ private constructor(
                 (if (ip.asKnown() == null) 0 else 1) +
                 (if (irclickid.asKnown() == null) 0 else 1) +
                 (isBot.asKnown()?.validity() ?: 0) +
+                (if (katalysOfferId.asKnown() == null) 0 else 1) +
+                (if (katalysPublisherId.asKnown() == null) 0 else 1) +
+                (if (katalysTransactionId.asKnown() == null) 0 else 1) +
                 (if (liFatId.asKnown() == null) 0 else 1) +
                 (if (msclkid.asKnown() == null) 0 else 1) +
                 (if (ndclid.asKnown() == null) 0 else 1) +
@@ -5394,6 +5631,7 @@ private constructor(
                 (if (receivedAt.asKnown() == null) 0 else 1) +
                 (if (referrer.asKnown() == null) 0 else 1) +
                 (if (referringDomain.asKnown() == null) 0 else 1) +
+                (if (renshuUid.asKnown() == null) 0 else 1) +
                 (if (sacid.asKnown() == null) 0 else 1) +
                 (if (sccid.asKnown() == null) 0 else 1) +
                 (if (screenHeight.asKnown() == null) 0 else 1) +
@@ -5858,6 +6096,7 @@ private constructor(
                 gadCampaignid == other.gadCampaignid &&
                 gadSource == other.gadSource &&
                 gbraid == other.gbraid &&
+                gcRefId == other.gcRefId &&
                 gclid == other.gclid &&
                 graid == other.graid &&
                 grclid == other.grclid &&
@@ -5867,6 +6106,9 @@ private constructor(
                 ip == other.ip &&
                 irclickid == other.irclickid &&
                 isBot == other.isBot &&
+                katalysOfferId == other.katalysOfferId &&
+                katalysPublisherId == other.katalysPublisherId &&
+                katalysTransactionId == other.katalysTransactionId &&
                 liFatId == other.liFatId &&
                 msclkid == other.msclkid &&
                 ndclid == other.ndclid &&
@@ -5883,6 +6125,7 @@ private constructor(
                 receivedAt == other.receivedAt &&
                 referrer == other.referrer &&
                 referringDomain == other.referringDomain &&
+                renshuUid == other.renshuUid &&
                 sacid == other.sacid &&
                 sccid == other.sccid &&
                 screenHeight == other.screenHeight &&
@@ -5955,6 +6198,7 @@ private constructor(
                 gadCampaignid,
                 gadSource,
                 gbraid,
+                gcRefId,
                 gclid,
                 graid,
                 grclid,
@@ -5964,6 +6208,9 @@ private constructor(
                 ip,
                 irclickid,
                 isBot,
+                katalysOfferId,
+                katalysPublisherId,
+                katalysTransactionId,
                 liFatId,
                 msclkid,
                 ndclid,
@@ -5980,6 +6227,7 @@ private constructor(
                 receivedAt,
                 referrer,
                 referringDomain,
+                renshuUid,
                 sacid,
                 sccid,
                 screenHeight,
@@ -6013,7 +6261,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "DefaultProperties{_efTransactionId=$_efTransactionId, activeDuration=$activeDuration, adId=$adId, adTouchAdId=$adTouchAdId, adTouchAdsetId=$adTouchAdsetId, adTouchCampaignId=$adTouchCampaignId, adTouchPlatform=$adTouchPlatform, adTouchSource=$adTouchSource, adct=$adct, admitadUid=$admitadUid, adsetId=$adsetId, affiliatlyV3=$affiliatlyV3, alart=$alart, aleid=$aleid, axwrt=$axwrt, basisCid=$basisCid, beeswaxAuctionId=$beeswaxAuctionId, browserLanguage=$browserLanguage, browserName=$browserName, browserVersion=$browserVersion, campaignId=$campaignId, clickid=$clickid, clid=$clid, cpuArchitecture=$cpuArchitecture, currentUrl=$currentUrl, dclid=$dclid, deviceModel=$deviceModel, deviceType=$deviceType, deviceVendor=$deviceVendor, duration=$duration, encoding=$encoding, engineName=$engineName, engineVersion=$engineVersion, epik=$epik, fbc=$fbc, fbclid=$fbclid, fbp=$fbp, fv=$fv, gadCampaignid=$gadCampaignid, gadSource=$gadSource, gbraid=$gbraid, gclid=$gclid, graid=$graid, grclid=$grclid, host=$host, iframe=$iframe, imRef=$imRef, ip=$ip, irclickid=$irclickid, isBot=$isBot, liFatId=$liFatId, msclkid=$msclkid, ndclid=$ndclid, newS=$newS, obClickId=$obClickId, oppref=$oppref, osName=$osName, osVersion=$osVersion, oursAd=$oursAd, pageHash=$pageHash, pathname=$pathname, qclid=$qclid, rdtCid=$rdtCid, receivedAt=$receivedAt, referrer=$referrer, referringDomain=$referringDomain, sacid=$sacid, sccid=$sccid, screenHeight=$screenHeight, screenWidth=$screenWidth, sessionCount=$sessionCount, sid=$sid, sr=$sr, title=$title, ttclid=$ttclid, ttdImpressionId=$ttdImpressionId, twclid=$twclid, uafvl=$uafvl, userAgent=$userAgent, utmCampaign=$utmCampaign, utmContent=$utmContent, utmId=$utmId, utmMedium=$utmMedium, utmName=$utmName, utmSource=$utmSource, utmTerm=$utmTerm, version=$version, viantClickId=$viantClickId, viantImpressionId=$viantImpressionId, wbraid=$wbraid, webview=$webview, ylpcid=$ylpcid, additionalProperties=$additionalProperties}"
+            "DefaultProperties{_efTransactionId=$_efTransactionId, activeDuration=$activeDuration, adId=$adId, adTouchAdId=$adTouchAdId, adTouchAdsetId=$adTouchAdsetId, adTouchCampaignId=$adTouchCampaignId, adTouchPlatform=$adTouchPlatform, adTouchSource=$adTouchSource, adct=$adct, admitadUid=$admitadUid, adsetId=$adsetId, affiliatlyV3=$affiliatlyV3, alart=$alart, aleid=$aleid, axwrt=$axwrt, basisCid=$basisCid, beeswaxAuctionId=$beeswaxAuctionId, browserLanguage=$browserLanguage, browserName=$browserName, browserVersion=$browserVersion, campaignId=$campaignId, clickid=$clickid, clid=$clid, cpuArchitecture=$cpuArchitecture, currentUrl=$currentUrl, dclid=$dclid, deviceModel=$deviceModel, deviceType=$deviceType, deviceVendor=$deviceVendor, duration=$duration, encoding=$encoding, engineName=$engineName, engineVersion=$engineVersion, epik=$epik, fbc=$fbc, fbclid=$fbclid, fbp=$fbp, fv=$fv, gadCampaignid=$gadCampaignid, gadSource=$gadSource, gbraid=$gbraid, gcRefId=$gcRefId, gclid=$gclid, graid=$graid, grclid=$grclid, host=$host, iframe=$iframe, imRef=$imRef, ip=$ip, irclickid=$irclickid, isBot=$isBot, katalysOfferId=$katalysOfferId, katalysPublisherId=$katalysPublisherId, katalysTransactionId=$katalysTransactionId, liFatId=$liFatId, msclkid=$msclkid, ndclid=$ndclid, newS=$newS, obClickId=$obClickId, oppref=$oppref, osName=$osName, osVersion=$osVersion, oursAd=$oursAd, pageHash=$pageHash, pathname=$pathname, qclid=$qclid, rdtCid=$rdtCid, receivedAt=$receivedAt, referrer=$referrer, referringDomain=$referringDomain, renshuUid=$renshuUid, sacid=$sacid, sccid=$sccid, screenHeight=$screenHeight, screenWidth=$screenWidth, sessionCount=$sessionCount, sid=$sid, sr=$sr, title=$title, ttclid=$ttclid, ttdImpressionId=$ttdImpressionId, twclid=$twclid, uafvl=$uafvl, userAgent=$userAgent, utmCampaign=$utmCampaign, utmContent=$utmContent, utmId=$utmId, utmMedium=$utmMedium, utmName=$utmName, utmSource=$utmSource, utmTerm=$utmTerm, version=$version, viantClickId=$viantClickId, viantImpressionId=$viantImpressionId, wbraid=$wbraid, webview=$webview, ylpcid=$ylpcid, additionalProperties=$additionalProperties}"
     }
 
     /**
@@ -6374,6 +6622,7 @@ private constructor(
         private val firstName: JsonField<String>,
         private val gadSource: JsonField<String>,
         private val gbraid: JsonField<String>,
+        private val gcRefId: JsonField<String>,
         private val gclid: JsonField<String>,
         private val gender: JsonField<String>,
         private val graid: JsonField<String>,
@@ -6383,6 +6632,9 @@ private constructor(
         private val irclickid: JsonField<String>,
         private val isBot: JsonField<IsBot>,
         private val jobTitle: JsonField<String>,
+        private val katalysOfferId: JsonField<String>,
+        private val katalysPublisherId: JsonField<String>,
+        private val katalysTransactionId: JsonField<String>,
         private val lastName: JsonField<String>,
         private val liFatId: JsonField<String>,
         private val msclkid: JsonField<String>,
@@ -6394,6 +6646,7 @@ private constructor(
         private val rdtCid: JsonField<String>,
         private val referrer: JsonField<String>,
         private val referringDomain: JsonField<String>,
+        private val renshuUid: JsonField<String>,
         private val sacid: JsonField<String>,
         private val sccid: JsonField<String>,
         private val sid: JsonField<String>,
@@ -6473,6 +6726,9 @@ private constructor(
             @ExcludeMissing
             gadSource: JsonField<String> = JsonMissing.of(),
             @JsonProperty("gbraid") @ExcludeMissing gbraid: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("gc_ref_id")
+            @ExcludeMissing
+            gcRefId: JsonField<String> = JsonMissing.of(),
             @JsonProperty("gclid") @ExcludeMissing gclid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("gender") @ExcludeMissing gender: JsonField<String> = JsonMissing.of(),
             @JsonProperty("graid") @ExcludeMissing graid: JsonField<String> = JsonMissing.of(),
@@ -6486,6 +6742,15 @@ private constructor(
             @JsonProperty("job_title")
             @ExcludeMissing
             jobTitle: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("katalys_offer_id")
+            @ExcludeMissing
+            katalysOfferId: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("katalys_publisher_id")
+            @ExcludeMissing
+            katalysPublisherId: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("katalys_transaction_id")
+            @ExcludeMissing
+            katalysTransactionId: JsonField<String> = JsonMissing.of(),
             @JsonProperty("last_name")
             @ExcludeMissing
             lastName: JsonField<String> = JsonMissing.of(),
@@ -6509,6 +6774,9 @@ private constructor(
             @JsonProperty("referring_domain")
             @ExcludeMissing
             referringDomain: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("renshu_uid")
+            @ExcludeMissing
+            renshuUid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("sacid") @ExcludeMissing sacid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("sccid") @ExcludeMissing sccid: JsonField<String> = JsonMissing.of(),
             @JsonProperty("sid") @ExcludeMissing sid: JsonField<String> = JsonMissing.of(),
@@ -6578,6 +6846,7 @@ private constructor(
             firstName,
             gadSource,
             gbraid,
+            gcRefId,
             gclid,
             gender,
             graid,
@@ -6587,6 +6856,9 @@ private constructor(
             irclickid,
             isBot,
             jobTitle,
+            katalysOfferId,
+            katalysPublisherId,
+            katalysTransactionId,
             lastName,
             liFatId,
             msclkid,
@@ -6598,6 +6870,7 @@ private constructor(
             rdtCid,
             referrer,
             referringDomain,
+            renshuUid,
             sacid,
             sccid,
             sid,
@@ -6847,6 +7120,14 @@ private constructor(
         fun gbraid(): String? = gbraid.getNullable("gbraid")
 
         /**
+         * Leading and trailing whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun gcRefId(): String? = gcRefId.getNullable("gc_ref_id")
+
+        /**
          * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
          */
@@ -6912,6 +7193,31 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun jobTitle(): String? = jobTitle.getNullable("job_title")
+
+        /**
+         * Leading and trailing whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysOfferId(): String? = katalysOfferId.getNullable("katalys_offer_id")
+
+        /**
+         * Leading and trailing whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysPublisherId(): String? = katalysPublisherId.getNullable("katalys_publisher_id")
+
+        /**
+         * Leading and trailing whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun katalysTransactionId(): String? =
+            katalysTransactionId.getNullable("katalys_transaction_id")
 
         /**
          * Non-string input is converted to text before validation; clients should send a string.
@@ -6985,6 +7291,14 @@ private constructor(
          *   the server responded with an unexpected value).
          */
         fun referringDomain(): String? = referringDomain.getNullable("referring_domain")
+
+        /**
+         * Leading and trailing whitespace is removed before validation.
+         *
+         * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun renshuUid(): String? = renshuUid.getNullable("renshu_uid")
 
         /**
          * Leading and trailing whitespace is removed before validation.
@@ -7366,6 +7680,13 @@ private constructor(
         @JsonProperty("gbraid") @ExcludeMissing fun _gbraid(): JsonField<String> = gbraid
 
         /**
+         * Returns the raw JSON value of [gcRefId].
+         *
+         * Unlike [gcRefId], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("gc_ref_id") @ExcludeMissing fun _gcRefId(): JsonField<String> = gcRefId
+
+        /**
          * Returns the raw JSON value of [gclid].
          *
          * Unlike [gclid], this method doesn't throw if the JSON field has an unexpected type.
@@ -7427,6 +7748,36 @@ private constructor(
          * Unlike [jobTitle], this method doesn't throw if the JSON field has an unexpected type.
          */
         @JsonProperty("job_title") @ExcludeMissing fun _jobTitle(): JsonField<String> = jobTitle
+
+        /**
+         * Returns the raw JSON value of [katalysOfferId].
+         *
+         * Unlike [katalysOfferId], this method doesn't throw if the JSON field has an unexpected
+         * type.
+         */
+        @JsonProperty("katalys_offer_id")
+        @ExcludeMissing
+        fun _katalysOfferId(): JsonField<String> = katalysOfferId
+
+        /**
+         * Returns the raw JSON value of [katalysPublisherId].
+         *
+         * Unlike [katalysPublisherId], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("katalys_publisher_id")
+        @ExcludeMissing
+        fun _katalysPublisherId(): JsonField<String> = katalysPublisherId
+
+        /**
+         * Returns the raw JSON value of [katalysTransactionId].
+         *
+         * Unlike [katalysTransactionId], this method doesn't throw if the JSON field has an
+         * unexpected type.
+         */
+        @JsonProperty("katalys_transaction_id")
+        @ExcludeMissing
+        fun _katalysTransactionId(): JsonField<String> = katalysTransactionId
 
         /**
          * Returns the raw JSON value of [lastName].
@@ -7509,6 +7860,13 @@ private constructor(
         @JsonProperty("referring_domain")
         @ExcludeMissing
         fun _referringDomain(): JsonField<String> = referringDomain
+
+        /**
+         * Returns the raw JSON value of [renshuUid].
+         *
+         * Unlike [renshuUid], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("renshu_uid") @ExcludeMissing fun _renshuUid(): JsonField<String> = renshuUid
 
         /**
          * Returns the raw JSON value of [sacid].
@@ -7717,6 +8075,7 @@ private constructor(
             private var firstName: JsonField<String> = JsonMissing.of()
             private var gadSource: JsonField<String> = JsonMissing.of()
             private var gbraid: JsonField<String> = JsonMissing.of()
+            private var gcRefId: JsonField<String> = JsonMissing.of()
             private var gclid: JsonField<String> = JsonMissing.of()
             private var gender: JsonField<String> = JsonMissing.of()
             private var graid: JsonField<String> = JsonMissing.of()
@@ -7726,6 +8085,9 @@ private constructor(
             private var irclickid: JsonField<String> = JsonMissing.of()
             private var isBot: JsonField<IsBot> = JsonMissing.of()
             private var jobTitle: JsonField<String> = JsonMissing.of()
+            private var katalysOfferId: JsonField<String> = JsonMissing.of()
+            private var katalysPublisherId: JsonField<String> = JsonMissing.of()
+            private var katalysTransactionId: JsonField<String> = JsonMissing.of()
             private var lastName: JsonField<String> = JsonMissing.of()
             private var liFatId: JsonField<String> = JsonMissing.of()
             private var msclkid: JsonField<String> = JsonMissing.of()
@@ -7737,6 +8099,7 @@ private constructor(
             private var rdtCid: JsonField<String> = JsonMissing.of()
             private var referrer: JsonField<String> = JsonMissing.of()
             private var referringDomain: JsonField<String> = JsonMissing.of()
+            private var renshuUid: JsonField<String> = JsonMissing.of()
             private var sacid: JsonField<String> = JsonMissing.of()
             private var sccid: JsonField<String> = JsonMissing.of()
             private var sid: JsonField<String> = JsonMissing.of()
@@ -7790,6 +8153,7 @@ private constructor(
                 firstName = userProperties.firstName
                 gadSource = userProperties.gadSource
                 gbraid = userProperties.gbraid
+                gcRefId = userProperties.gcRefId
                 gclid = userProperties.gclid
                 gender = userProperties.gender
                 graid = userProperties.graid
@@ -7799,6 +8163,9 @@ private constructor(
                 irclickid = userProperties.irclickid
                 isBot = userProperties.isBot
                 jobTitle = userProperties.jobTitle
+                katalysOfferId = userProperties.katalysOfferId
+                katalysPublisherId = userProperties.katalysPublisherId
+                katalysTransactionId = userProperties.katalysTransactionId
                 lastName = userProperties.lastName
                 liFatId = userProperties.liFatId
                 msclkid = userProperties.msclkid
@@ -7810,6 +8177,7 @@ private constructor(
                 rdtCid = userProperties.rdtCid
                 referrer = userProperties.referrer
                 referringDomain = userProperties.referringDomain
+                renshuUid = userProperties.renshuUid
                 sacid = userProperties.sacid
                 sccid = userProperties.sccid
                 sid = userProperties.sid
@@ -8224,6 +8592,18 @@ private constructor(
              */
             fun gbraid(gbraid: JsonField<String>) = apply { this.gbraid = gbraid }
 
+            /** Leading and trailing whitespace is removed before validation. */
+            fun gcRefId(gcRefId: String?) = gcRefId(JsonField.ofNullable(gcRefId))
+
+            /**
+             * Sets [Builder.gcRefId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.gcRefId] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun gcRefId(gcRefId: JsonField<String>) = apply { this.gcRefId = gcRefId }
+
             fun gclid(gclid: String?) = gclid(JsonField.ofNullable(gclid))
 
             /**
@@ -8350,6 +8730,51 @@ private constructor(
              * supported value.
              */
             fun jobTitle(jobTitle: JsonField<String>) = apply { this.jobTitle = jobTitle }
+
+            /** Leading and trailing whitespace is removed before validation. */
+            fun katalysOfferId(katalysOfferId: String?) =
+                katalysOfferId(JsonField.ofNullable(katalysOfferId))
+
+            /**
+             * Sets [Builder.katalysOfferId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysOfferId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun katalysOfferId(katalysOfferId: JsonField<String>) = apply {
+                this.katalysOfferId = katalysOfferId
+            }
+
+            /** Leading and trailing whitespace is removed before validation. */
+            fun katalysPublisherId(katalysPublisherId: String?) =
+                katalysPublisherId(JsonField.ofNullable(katalysPublisherId))
+
+            /**
+             * Sets [Builder.katalysPublisherId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysPublisherId] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun katalysPublisherId(katalysPublisherId: JsonField<String>) = apply {
+                this.katalysPublisherId = katalysPublisherId
+            }
+
+            /** Leading and trailing whitespace is removed before validation. */
+            fun katalysTransactionId(katalysTransactionId: String?) =
+                katalysTransactionId(JsonField.ofNullable(katalysTransactionId))
+
+            /**
+             * Sets [Builder.katalysTransactionId] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.katalysTransactionId] with a well-typed [String]
+             * value instead. This method is primarily for setting the field to an undocumented or
+             * not yet supported value.
+             */
+            fun katalysTransactionId(katalysTransactionId: JsonField<String>) = apply {
+                this.katalysTransactionId = katalysTransactionId
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8500,6 +8925,18 @@ private constructor(
             fun referringDomain(referringDomain: JsonField<String>) = apply {
                 this.referringDomain = referringDomain
             }
+
+            /** Leading and trailing whitespace is removed before validation. */
+            fun renshuUid(renshuUid: String?) = renshuUid(JsonField.ofNullable(renshuUid))
+
+            /**
+             * Sets [Builder.renshuUid] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.renshuUid] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun renshuUid(renshuUid: JsonField<String>) = apply { this.renshuUid = renshuUid }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun sacid(sacid: String?) = sacid(JsonField.ofNullable(sacid))
@@ -8843,6 +9280,7 @@ private constructor(
                     firstName,
                     gadSource,
                     gbraid,
+                    gcRefId,
                     gclid,
                     gender,
                     graid,
@@ -8852,6 +9290,9 @@ private constructor(
                     irclickid,
                     isBot,
                     jobTitle,
+                    katalysOfferId,
+                    katalysPublisherId,
+                    katalysTransactionId,
                     lastName,
                     liFatId,
                     msclkid,
@@ -8863,6 +9304,7 @@ private constructor(
                     rdtCid,
                     referrer,
                     referringDomain,
+                    renshuUid,
                     sacid,
                     sccid,
                     sid,
@@ -8933,6 +9375,7 @@ private constructor(
             firstName()
             gadSource()
             gbraid()
+            gcRefId()
             gclid()
             gender()
             graid()
@@ -8942,6 +9385,9 @@ private constructor(
             irclickid()
             isBot()?.validate()
             jobTitle()
+            katalysOfferId()
+            katalysPublisherId()
+            katalysTransactionId()
             lastName()
             liFatId()
             msclkid()
@@ -8953,6 +9399,7 @@ private constructor(
             rdtCid()
             referrer()
             referringDomain()
+            renshuUid()
             sacid()
             sccid()
             sid()
@@ -9021,6 +9468,7 @@ private constructor(
                 (if (firstName.asKnown() == null) 0 else 1) +
                 (if (gadSource.asKnown() == null) 0 else 1) +
                 (if (gbraid.asKnown() == null) 0 else 1) +
+                (if (gcRefId.asKnown() == null) 0 else 1) +
                 (if (gclid.asKnown() == null) 0 else 1) +
                 (if (gender.asKnown() == null) 0 else 1) +
                 (if (graid.asKnown() == null) 0 else 1) +
@@ -9030,6 +9478,9 @@ private constructor(
                 (if (irclickid.asKnown() == null) 0 else 1) +
                 (isBot.asKnown()?.validity() ?: 0) +
                 (if (jobTitle.asKnown() == null) 0 else 1) +
+                (if (katalysOfferId.asKnown() == null) 0 else 1) +
+                (if (katalysPublisherId.asKnown() == null) 0 else 1) +
+                (if (katalysTransactionId.asKnown() == null) 0 else 1) +
                 (if (lastName.asKnown() == null) 0 else 1) +
                 (if (liFatId.asKnown() == null) 0 else 1) +
                 (if (msclkid.asKnown() == null) 0 else 1) +
@@ -9041,6 +9492,7 @@ private constructor(
                 (if (rdtCid.asKnown() == null) 0 else 1) +
                 (if (referrer.asKnown() == null) 0 else 1) +
                 (if (referringDomain.asKnown() == null) 0 else 1) +
+                (if (renshuUid.asKnown() == null) 0 else 1) +
                 (if (sacid.asKnown() == null) 0 else 1) +
                 (if (sccid.asKnown() == null) 0 else 1) +
                 (if (sid.asKnown() == null) 0 else 1) +
@@ -10505,6 +10957,7 @@ private constructor(
                 firstName == other.firstName &&
                 gadSource == other.gadSource &&
                 gbraid == other.gbraid &&
+                gcRefId == other.gcRefId &&
                 gclid == other.gclid &&
                 gender == other.gender &&
                 graid == other.graid &&
@@ -10514,6 +10967,9 @@ private constructor(
                 irclickid == other.irclickid &&
                 isBot == other.isBot &&
                 jobTitle == other.jobTitle &&
+                katalysOfferId == other.katalysOfferId &&
+                katalysPublisherId == other.katalysPublisherId &&
+                katalysTransactionId == other.katalysTransactionId &&
                 lastName == other.lastName &&
                 liFatId == other.liFatId &&
                 msclkid == other.msclkid &&
@@ -10525,6 +10981,7 @@ private constructor(
                 rdtCid == other.rdtCid &&
                 referrer == other.referrer &&
                 referringDomain == other.referringDomain &&
+                renshuUid == other.renshuUid &&
                 sacid == other.sacid &&
                 sccid == other.sccid &&
                 sid == other.sid &&
@@ -10580,6 +11037,7 @@ private constructor(
                 firstName,
                 gadSource,
                 gbraid,
+                gcRefId,
                 gclid,
                 gender,
                 graid,
@@ -10589,6 +11047,9 @@ private constructor(
                 irclickid,
                 isBot,
                 jobTitle,
+                katalysOfferId,
+                katalysPublisherId,
+                katalysTransactionId,
                 lastName,
                 liFatId,
                 msclkid,
@@ -10600,6 +11061,7 @@ private constructor(
                 rdtCid,
                 referrer,
                 referringDomain,
+                renshuUid,
                 sacid,
                 sccid,
                 sid,
@@ -10627,7 +11089,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "UserProperties{_efTransactionId=$_efTransactionId, adId=$adId, adct=$adct, admitadUid=$admitadUid, adsetId=$adsetId, affiliatlyV3=$affiliatlyV3, alart=$alart, aleid=$aleid, axwrt=$axwrt, basisCid=$basisCid, beeswaxAuctionId=$beeswaxAuctionId, campaignId=$campaignId, city=$city, clickid=$clickid, clid=$clid, companyName=$companyName, consent=$consent, country=$country, customProperties=$customProperties, dateOfBirth=$dateOfBirth, dclid=$dclid, email=$email, epik=$epik, externalId=$externalId, fbc=$fbc, fbclid=$fbclid, fbp=$fbp, firstName=$firstName, gadSource=$gadSource, gbraid=$gbraid, gclid=$gclid, gender=$gender, graid=$graid, grclid=$grclid, imRef=$imRef, ip=$ip, irclickid=$irclickid, isBot=$isBot, jobTitle=$jobTitle, lastName=$lastName, liFatId=$liFatId, msclkid=$msclkid, ndclid=$ndclid, obClickId=$obClickId, oppref=$oppref, phoneNumber=$phoneNumber, qclid=$qclid, rdtCid=$rdtCid, referrer=$referrer, referringDomain=$referringDomain, sacid=$sacid, sccid=$sccid, sid=$sid, state=$state, ttclid=$ttclid, ttdImpressionId=$ttdImpressionId, twclid=$twclid, userAgent=$userAgent, userAgentFullList=$userAgentFullList, utmCampaign=$utmCampaign, utmContent=$utmContent, utmMedium=$utmMedium, utmName=$utmName, utmSource=$utmSource, utmTerm=$utmTerm, viantClickId=$viantClickId, viantImpressionId=$viantImpressionId, wbraid=$wbraid, ylpcid=$ylpcid, zip=$zip, additionalProperties=$additionalProperties}"
+            "UserProperties{_efTransactionId=$_efTransactionId, adId=$adId, adct=$adct, admitadUid=$admitadUid, adsetId=$adsetId, affiliatlyV3=$affiliatlyV3, alart=$alart, aleid=$aleid, axwrt=$axwrt, basisCid=$basisCid, beeswaxAuctionId=$beeswaxAuctionId, campaignId=$campaignId, city=$city, clickid=$clickid, clid=$clid, companyName=$companyName, consent=$consent, country=$country, customProperties=$customProperties, dateOfBirth=$dateOfBirth, dclid=$dclid, email=$email, epik=$epik, externalId=$externalId, fbc=$fbc, fbclid=$fbclid, fbp=$fbp, firstName=$firstName, gadSource=$gadSource, gbraid=$gbraid, gcRefId=$gcRefId, gclid=$gclid, gender=$gender, graid=$graid, grclid=$grclid, imRef=$imRef, ip=$ip, irclickid=$irclickid, isBot=$isBot, jobTitle=$jobTitle, katalysOfferId=$katalysOfferId, katalysPublisherId=$katalysPublisherId, katalysTransactionId=$katalysTransactionId, lastName=$lastName, liFatId=$liFatId, msclkid=$msclkid, ndclid=$ndclid, obClickId=$obClickId, oppref=$oppref, phoneNumber=$phoneNumber, qclid=$qclid, rdtCid=$rdtCid, referrer=$referrer, referringDomain=$referringDomain, renshuUid=$renshuUid, sacid=$sacid, sccid=$sccid, sid=$sid, state=$state, ttclid=$ttclid, ttdImpressionId=$ttdImpressionId, twclid=$twclid, userAgent=$userAgent, userAgentFullList=$userAgentFullList, utmCampaign=$utmCampaign, utmContent=$utmContent, utmMedium=$utmMedium, utmName=$utmName, utmSource=$utmSource, utmTerm=$utmTerm, viantClickId=$viantClickId, viantImpressionId=$viantImpressionId, wbraid=$wbraid, ylpcid=$ylpcid, zip=$zip, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
