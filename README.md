@@ -2,8 +2,8 @@
 
 <!-- x-release-please-start-version -->
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.oursprivacy/ours-privacy-kotlin)](https://central.sonatype.com/artifact/com.oursprivacy/ours-privacy-kotlin/1.32.0)
-[![javadoc](https://javadoc.io/badge2/com.oursprivacy/ours-privacy-kotlin/javadoc.svg)](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.32.0)
+[![Maven Central](https://img.shields.io/maven-central/v/com.oursprivacy/ours-privacy-kotlin)](https://central.sonatype.com/artifact/com.oursprivacy/ours-privacy-kotlin/1.33.0)
+[![javadoc](https://javadoc.io/badge2/com.oursprivacy/ours-privacy-kotlin/javadoc.svg)](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.33.0)
 
 <!-- x-release-please-end -->
 
@@ -11,7 +11,7 @@ The Ours Privacy Kotlin SDK provides convenient access to the [Ours Privacy REST
 
 <!-- x-release-please-start-version -->
 
-The REST API documentation can be found on [docs.oursprivacy.com](https://docs.oursprivacy.com). KDocs are available on [javadoc.io](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.32.0).
+The REST API documentation can be found on [docs.oursprivacy.com](https://docs.oursprivacy.com). KDocs are available on [javadoc.io](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.33.0).
 
 <!-- x-release-please-end -->
 
@@ -26,7 +26,7 @@ See the [SDK guide](https://docs.oursprivacy.com/docs/kotlin) and the runnable c
 ### Gradle
 
 ```kotlin
-implementation("com.oursprivacy:ours-privacy-kotlin:1.32.0")
+implementation("com.oursprivacy:ours-privacy-kotlin:1.33.0")
 ```
 
 ### Maven
@@ -35,7 +35,7 @@ implementation("com.oursprivacy:ours-privacy-kotlin:1.32.0")
 <dependency>
   <groupId>com.oursprivacy</groupId>
   <artifactId>ours-privacy-kotlin</artifactId>
-  <version>1.32.0</version>
+  <version>1.33.0</version>
 </dependency>
 ```
 
@@ -542,10 +542,10 @@ The SDK consists of three artifacts:
 
 - `ours-privacy-kotlin-core`
   - Contains core SDK logic
-  - Does not depend on [OkHttp](https://square.github.io/okhttp)
+  - Does not depend on [OkHttp](https://lysine.dev/okhttp/)
   - Exposes [`OursPrivacyClient`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClient.kt), [`OursPrivacyClientAsync`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClientAsync.kt), [`OursPrivacyClientImpl`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClientImpl.kt), and [`OursPrivacyClientAsyncImpl`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClientAsyncImpl.kt), all of which can work with any HTTP client
 - `ours-privacy-kotlin-client-okhttp`
-  - Depends on [OkHttp](https://square.github.io/okhttp)
+  - Depends on [OkHttp](https://lysine.dev/okhttp/)
   - Exposes [`OursPrivacyOkHttpClient`](ours-privacy-kotlin-client-okhttp/src/main/kotlin/com/oursprivacy/client/okhttp/OursPrivacyOkHttpClient.kt) and [`OursPrivacyOkHttpClientAsync`](ours-privacy-kotlin-client-okhttp/src/main/kotlin/com/oursprivacy/client/okhttp/OursPrivacyOkHttpClientAsync.kt), which provide a way to construct [`OursPrivacyClientImpl`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClientImpl.kt) and [`OursPrivacyClientAsyncImpl`](ours-privacy-kotlin-core/src/main/kotlin/com/oursprivacy/client/OursPrivacyClientAsyncImpl.kt), respectively, using OkHttp
 - `ours-privacy-kotlin`
   - Depends on and exposes the APIs of both `ours-privacy-kotlin-core` and `ours-privacy-kotlin-client-okhttp`
@@ -553,7 +553,7 @@ The SDK consists of three artifacts:
 
 This structure allows replacing the SDK's default HTTP client without pulling in unnecessary dependencies.
 
-#### Customized [`OkHttpClient`](https://square.github.io/okhttp/3.x/okhttp/okhttp3/OkHttpClient.html)
+#### Customized [`OkHttpClient`](https://lysine.dev/okhttp/4.x/okhttp/okhttp3/-ok-http-client/index.html)
 
 > [!TIP]
 > Try the available [network options](#network-options) before replacing the default client.
