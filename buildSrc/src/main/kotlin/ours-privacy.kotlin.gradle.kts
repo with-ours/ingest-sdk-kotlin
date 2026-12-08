@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("ours-privacy.java")
@@ -37,6 +38,16 @@ kotlin {
     }
 }
 
+// Compile tests for the Java 21 toolchain that runs them, like `compileTestJava`.
+tasks.named<KotlinJvmCompile>("compileTestKotlin") {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+        freeCompilerArgs.set(kotlin.compilerOptions.freeCompilerArgs.map { args ->
+            args.filterNot { it.startsWith("-Xjdk-release=") }
+        })
+    }
+}
+
 tasks.withType<Test>().configureEach {
     systemProperty("junit.jupiter.execution.parallel.enabled", true)
     systemProperty("junit.jupiter.execution.parallel.mode.default", "concurrent")
@@ -47,7 +58,7 @@ tasks.withType<Test>().configureEach {
 
 val ktfmt = configurations.create("ktfmt")
 dependencies {
-    ktfmt("com.facebook:ktfmt:0.61")
+    ktfmt("com.facebook:ktfmt:0.64")
 }
 
 fun registerKtfmt(

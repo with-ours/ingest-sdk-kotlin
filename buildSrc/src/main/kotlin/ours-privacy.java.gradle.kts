@@ -22,6 +22,12 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(8)
 }
 
+// Test libraries such as JUnit 6 need Java 17 or later. Tests run on the Java 21 toolchain, so
+// compile them for it. Published classes still target Java 8.
+tasks.named<JavaCompile>("compileTestJava") {
+    options.release.set(21)
+}
+
 tasks.named<Jar>("jar") {
     manifest {
         attributes(mapOf(
@@ -45,8 +51,7 @@ tasks.withType<Test>().configureEach {
 
 val palantir = configurations.create("palantir")
 dependencies {
-    palantir("com.palantir.javaformat:palantir-java-format:2.89.0")
-    palantir(platform("com.fasterxml.jackson:jackson-bom:2.21.8"))
+    palantir("com.palantir.javaformat:palantir-java-format:2.103.0")
 }
 
 fun registerPalantir(

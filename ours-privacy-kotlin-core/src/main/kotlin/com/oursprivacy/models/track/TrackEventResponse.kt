@@ -26,7 +26,10 @@ private constructor(
     @JsonCreator
     private constructor(
         @JsonProperty("success") @ExcludeMissing success: JsonField<Success> = JsonMissing.of()
-    ) : this(success, mutableMapOf())
+    ) : this(
+        success,
+        mutableMapOf(),
+    )
 
     /**
      * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type or is
@@ -85,7 +88,9 @@ private constructor(
          * You should usually call [Builder.success] with a well-typed [Success] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun success(success: JsonField<Success>) = apply { this.success = success }
+        fun success(success: JsonField<Success>) = apply {
+            this.success = success
+        }
 
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
@@ -100,7 +105,9 @@ private constructor(
             this.additionalProperties.putAll(additionalProperties)
         }
 
-        fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+        fun removeAdditionalProperty(key: String) = apply {
+            additionalProperties.remove(key)
+        }
 
         fun removeAllAdditionalProperties(keys: Set<String>) = apply {
             keys.forEach(::removeAdditionalProperty)
@@ -120,7 +127,10 @@ private constructor(
          */
         fun build(): TrackEventResponse =
             TrackEventResponse(
-                checkRequired("success", success),
+                checkRequired(
+                    "success",
+                    success,
+                ),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -187,9 +197,11 @@ private constructor(
          * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
          *
          * An instance of [Success] can contain an unknown value in a couple of cases:
+         *
          * - It was deserialized from data that doesn't match any known member. For example, if the
          *   SDK is on an older version than the API, then the API may respond with new members that
          *   the SDK is unaware of.
+         *
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {

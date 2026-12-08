@@ -106,10 +106,14 @@ private constructor(
          * - [token]
          * - [visitorId]
          */
-        fun body(body: Body) = apply { this.body = body.toBuilder() }
+        fun body(body: Body) = apply {
+            this.body = body.toBuilder()
+        }
 
         /** The experiment token (`exp_*`). */
-        fun token(token: String) = apply { body.token(token) }
+        fun token(token: String) = apply {
+            body.token(token)
+        }
 
         /**
          * Sets [Builder.token] to an arbitrary JSON value.
@@ -117,9 +121,13 @@ private constructor(
          * You should usually call [Builder.token] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun token(token: JsonField<String>) = apply { body.token(token) }
+        fun token(token: JsonField<String>) = apply {
+            body.token(token)
+        }
 
-        fun visitorId(visitorId: String) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: String) = apply {
+            body.visitorId(visitorId)
+        }
 
         /**
          * Sets [Builder.visitorId] to an arbitrary JSON value.
@@ -128,14 +136,19 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
-        fun visitorId(visitorId: JsonField<String>) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: JsonField<String>) = apply {
+            body.visitorId(visitorId)
+        }
 
         fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
             body.additionalProperties(additionalBodyProperties)
         }
 
         fun putAdditionalBodyProperty(key: String, value: JsonValue) = apply {
-            body.putAdditionalProperty(key, value)
+            body.putAdditionalProperty(
+                key,
+                value,
+            )
         }
 
         fun putAllAdditionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) =
@@ -143,7 +156,9 @@ private constructor(
                 body.putAllAdditionalProperties(additionalBodyProperties)
             }
 
-        fun removeAdditionalBodyProperty(key: String) = apply { body.removeAdditionalProperty(key) }
+        fun removeAdditionalBodyProperty(key: String) = apply {
+            body.removeAdditionalProperty(key)
+        }
 
         fun removeAllAdditionalBodyProperties(keys: Set<String>) = apply {
             body.removeAllAdditionalProperties(keys)
@@ -191,7 +206,9 @@ private constructor(
             this.additionalHeaders.replaceAll(additionalHeaders)
         }
 
-        fun removeAdditionalHeaders(name: String) = apply { additionalHeaders.remove(name) }
+        fun removeAdditionalHeaders(name: String) = apply {
+            additionalHeaders.remove(name)
+        }
 
         fun removeAllAdditionalHeaders(names: Set<String>) = apply {
             additionalHeaders.removeAll(names)
@@ -241,7 +258,9 @@ private constructor(
                 this.additionalQueryParams.replaceAll(additionalQueryParams)
             }
 
-        fun removeAdditionalQueryParams(key: String) = apply { additionalQueryParams.remove(key) }
+        fun removeAdditionalQueryParams(key: String) = apply {
+            additionalQueryParams.remove(key)
+        }
 
         fun removeAllAdditionalQueryParams(keys: Set<String>) = apply {
             additionalQueryParams.removeAll(keys)
@@ -288,7 +307,11 @@ private constructor(
             @JsonProperty("visitor_id")
             @ExcludeMissing
             visitorId: JsonField<String> = JsonMissing.of(),
-        ) : this(token, visitorId, mutableMapOf())
+        ) : this(
+            token,
+            visitorId,
+            mutableMapOf(),
+        )
 
         /**
          * The experiment token (`exp_*`).
@@ -367,7 +390,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun token(token: JsonField<String>) = apply { this.token = token }
+            fun token(token: JsonField<String>) = apply {
+                this.token = token
+            }
 
             fun visitorId(visitorId: String) = visitorId(JsonField.of(visitorId))
 
@@ -378,7 +403,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun visitorId(visitorId: JsonField<String>) = apply { this.visitorId = visitorId }
+            fun visitorId(visitorId: JsonField<String>) = apply {
+                this.visitorId = visitorId
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -393,7 +420,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -414,8 +443,14 @@ private constructor(
              */
             fun build(): Body =
                 Body(
-                    checkRequired("token", token),
-                    checkRequired("visitorId", visitorId),
+                    checkRequired(
+                        "token",
+                        token,
+                    ),
+                    checkRequired(
+                        "visitorId",
+                        visitorId,
+                    ),
                     additionalProperties.toMutableMap(),
                 )
         }
