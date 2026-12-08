@@ -6,8 +6,14 @@ import com.oursprivacy.core.JsonValue
 import com.oursprivacy.core.http.Headers
 
 abstract class OursPrivacyServiceException
-protected constructor(message: String, cause: Throwable? = null) :
-    OursPrivacyException(message, cause) {
+protected constructor(
+    message: String,
+    cause: Throwable? = null,
+) :
+    OursPrivacyException(
+        message,
+        cause,
+    ) {
 
     abstract fun statusCode(): Int
 

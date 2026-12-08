@@ -1,5 +1,8 @@
+import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("ours-privacy.java")
@@ -11,22 +14,37 @@ repositories {
 }
 
 kotlin {
+    // Kotlin 2.3+ no longer emits Kotlin 1.8 metadata. Use the supported Build Tools API
+    // to keep the SDK compiler independent of the Gradle/plugin toolchain.
+    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
+    compilerVersion.set("2.2.21")
+
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
     }
+
+    coreLibrariesVersion = "1.8.0"
 
     compilerOptions {
         freeCompilerArgs = listOf(
             "-Xjvm-default=all",
             "-Xjdk-release=1.8",
             // Suppress deprecation warnings because we may still reference and test deprecated members.
-            // TODO: Replace with `-Xsuppress-warning=DEPRECATION` once we use Kotlin compiler 2.1.0+.
-            "-nowarn",
+            "-Xwarning-level=DEPRECATION:disabled",
         )
         jvmTarget.set(JvmTarget.JVM_1_8)
         languageVersion.set(KotlinVersion.KOTLIN_1_8)
         apiVersion.set(KotlinVersion.KOTLIN_1_8)
-        coreLibrariesVersion = "1.8.0"
+    }
+}
+
+// Compile tests for the Java 21 toolchain that runs them, like `compileTestJava`.
+tasks.named<KotlinJvmCompile>("compileTestKotlin") {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+        freeCompilerArgs.set(kotlin.compilerOptions.freeCompilerArgs.map { args ->
+            args.filterNot { it.startsWith("-Xjdk-release=") }
+        })
     }
 }
 
@@ -38,9 +56,9 @@ tasks.withType<Test>().configureEach {
     inputs.property("skipMockTests", System.getenv("SKIP_MOCK_TESTS")).optional(true)
 }
 
-val ktfmt by configurations.creating
+val ktfmt = configurations.create("ktfmt")
 dependencies {
-    ktfmt("com.facebook:ktfmt:0.61")
+    ktfmt("com.facebook:ktfmt:0.64")
 }
 
 fun registerKtfmt(
