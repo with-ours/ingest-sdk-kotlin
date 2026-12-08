@@ -10,7 +10,7 @@ buildscript {
 
     dependencies {
         classpath("com.guardsquare:proguard-gradle:7.10.0")
-        classpath("com.android.tools:r8:9.5.26")
+        classpath("com.android.tools:r8:9.5.34")
     }
 }
 
