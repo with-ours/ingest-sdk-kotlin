@@ -9,7 +9,11 @@ import com.oursprivacy.core.jsonMapper
 import com.oursprivacy.core.redactSensitiveFields
 
 class NotFoundException
-private constructor(private val headers: Headers, private val body: JsonValue, cause: Throwable?) :
+private constructor(
+    private val headers: Headers,
+    private val body: JsonValue,
+    cause: Throwable?,
+) :
     OursPrivacyServiceException(
         "404: ${if (body.isMissing()) "Unknown" else redactSensitiveFields(jsonMapper().writeValueAsString(body))}",
         cause,
@@ -50,11 +54,17 @@ private constructor(private val headers: Headers, private val body: JsonValue, c
             cause = notFoundException.cause
         }
 
-        fun headers(headers: Headers) = apply { this.headers = headers }
+        fun headers(headers: Headers) = apply {
+            this.headers = headers
+        }
 
-        fun body(body: JsonValue) = apply { this.body = body }
+        fun body(body: JsonValue) = apply {
+            this.body = body
+        }
 
-        fun cause(cause: Throwable?) = apply { this.cause = cause }
+        fun cause(cause: Throwable?) = apply {
+            this.cause = cause
+        }
 
         /**
          * Returns an immutable instance of [NotFoundException].
@@ -70,6 +80,16 @@ private constructor(private val headers: Headers, private val body: JsonValue, c
          * @throws IllegalStateException if any required field is unset.
          */
         fun build(): NotFoundException =
-            NotFoundException(checkRequired("headers", headers), checkRequired("body", body), cause)
+            NotFoundException(
+                checkRequired(
+                    "headers",
+                    headers,
+                ),
+                checkRequired(
+                    "body",
+                    body,
+                ),
+                cause,
+            )
     }
 }

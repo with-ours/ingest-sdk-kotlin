@@ -47,7 +47,13 @@ private constructor(
         @ExcludeMissing
         results: JsonField<List<Result>> = JsonMissing.of(),
         @JsonProperty("success") @ExcludeMissing success: JsonField<Boolean> = JsonMissing.of(),
-    ) : this(accepted, failed, results, success, mutableMapOf())
+    ) : this(
+        accepted,
+        failed,
+        results,
+        success,
+        mutableMapOf(),
+    )
 
     /**
      * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type or is
@@ -154,7 +160,9 @@ private constructor(
          * You should usually call [Builder.accepted] with a well-typed [Long] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun accepted(accepted: JsonField<Long>) = apply { this.accepted = accepted }
+        fun accepted(accepted: JsonField<Long>) = apply {
+            this.accepted = accepted
+        }
 
         fun failed(failed: Long) = failed(JsonField.of(failed))
 
@@ -164,7 +172,9 @@ private constructor(
          * You should usually call [Builder.failed] with a well-typed [Long] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun failed(failed: JsonField<Long>) = apply { this.failed = failed }
+        fun failed(failed: JsonField<Long>) = apply {
+            this.failed = failed
+        }
 
         fun results(results: List<Result>) = results(JsonField.of(results))
 
@@ -207,7 +217,9 @@ private constructor(
          * You should usually call [Builder.success] with a well-typed [Boolean] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun success(success: JsonField<Boolean>) = apply { this.success = success }
+        fun success(success: JsonField<Boolean>) = apply {
+            this.success = success
+        }
 
         fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
             this.additionalProperties.clear()
@@ -222,7 +234,9 @@ private constructor(
             this.additionalProperties.putAll(additionalProperties)
         }
 
-        fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+        fun removeAdditionalProperty(key: String) = apply {
+            additionalProperties.remove(key)
+        }
 
         fun removeAllAdditionalProperties(keys: Set<String>) = apply {
             keys.forEach(::removeAdditionalProperty)
@@ -245,10 +259,23 @@ private constructor(
          */
         fun build(): BatchCreateResponse =
             BatchCreateResponse(
-                checkRequired("accepted", accepted),
-                checkRequired("failed", failed),
-                checkRequired("results", results).map { it.toImmutable() },
-                checkRequired("success", success),
+                checkRequired(
+                    "accepted",
+                    accepted,
+                ),
+                checkRequired(
+                    "failed",
+                    failed,
+                ),
+                checkRequired(
+                        "results",
+                        results,
+                    )
+                    .map { it.toImmutable() },
+                checkRequired(
+                    "success",
+                    success,
+                ),
                 additionalProperties.toMutableMap(),
             )
     }
@@ -514,7 +541,11 @@ private constructor(
                 @JsonProperty("success")
                 @ExcludeMissing
                 success: JsonField<Success> = JsonMissing.of(),
-            ) : this(index, success, mutableMapOf())
+            ) : this(
+                index,
+                success,
+                mutableMapOf(),
+            )
 
             /**
              * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type or
@@ -592,7 +623,9 @@ private constructor(
                  * This method is primarily for setting the field to an undocumented or not yet
                  * supported value.
                  */
-                fun index(index: JsonField<Long>) = apply { this.index = index }
+                fun index(index: JsonField<Long>) = apply {
+                    this.index = index
+                }
 
                 fun success(success: Success) = success(JsonField.of(success))
 
@@ -603,7 +636,9 @@ private constructor(
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
-                fun success(success: JsonField<Success>) = apply { this.success = success }
+                fun success(success: JsonField<Success>) = apply {
+                    this.success = success
+                }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -642,8 +677,14 @@ private constructor(
                  */
                 fun build(): UnionMember0 =
                     UnionMember0(
-                        checkRequired("index", index),
-                        checkRequired("success", success),
+                        checkRequired(
+                            "index",
+                            index,
+                        ),
+                        checkRequired(
+                            "success",
+                            success,
+                        ),
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -716,9 +757,11 @@ private constructor(
                  * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
                  *
                  * An instance of [Success] can contain an unknown value in a couple of cases:
+                 *
                  * - It was deserialized from data that doesn't match any known member. For example,
                  *   if the SDK is on an older version than the API, then the API may respond with
                  *   new members that the SDK is unaware of.
+                 *
                  * - It was constructed with an arbitrary value using the [of] method.
                  */
                 enum class Value {
@@ -857,7 +900,13 @@ private constructor(
                 @JsonProperty("success")
                 @ExcludeMissing
                 success: JsonField<Success> = JsonMissing.of(),
-            ) : this(code, index, message, success, mutableMapOf())
+            ) : this(
+                code,
+                index,
+                message,
+                success,
+                mutableMapOf(),
+            )
 
             /**
              * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type or
@@ -969,7 +1018,9 @@ private constructor(
                  * This method is primarily for setting the field to an undocumented or not yet
                  * supported value.
                  */
-                fun code(code: JsonField<Code>) = apply { this.code = code }
+                fun code(code: JsonField<Code>) = apply {
+                    this.code = code
+                }
 
                 fun index(index: Long) = index(JsonField.of(index))
 
@@ -980,7 +1031,9 @@ private constructor(
                  * This method is primarily for setting the field to an undocumented or not yet
                  * supported value.
                  */
-                fun index(index: JsonField<Long>) = apply { this.index = index }
+                fun index(index: JsonField<Long>) = apply {
+                    this.index = index
+                }
 
                 fun message(message: String) = message(JsonField.of(message))
 
@@ -991,7 +1044,9 @@ private constructor(
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
-                fun message(message: JsonField<String>) = apply { this.message = message }
+                fun message(message: JsonField<String>) = apply {
+                    this.message = message
+                }
 
                 fun success(success: Success) = success(JsonField.of(success))
 
@@ -1002,7 +1057,9 @@ private constructor(
                  * instead. This method is primarily for setting the field to an undocumented or not
                  * yet supported value.
                  */
-                fun success(success: JsonField<Success>) = apply { this.success = success }
+                fun success(success: JsonField<Success>) = apply {
+                    this.success = success
+                }
 
                 fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                     this.additionalProperties.clear()
@@ -1043,10 +1100,22 @@ private constructor(
                  */
                 fun build(): UnionMember1 =
                     UnionMember1(
-                        checkRequired("code", code),
-                        checkRequired("index", index),
-                        checkRequired("message", message),
-                        checkRequired("success", success),
+                        checkRequired(
+                            "code",
+                            code,
+                        ),
+                        checkRequired(
+                            "index",
+                            index,
+                        ),
+                        checkRequired(
+                            "message",
+                            message,
+                        ),
+                        checkRequired(
+                            "success",
+                            success,
+                        ),
                         additionalProperties.toMutableMap(),
                     )
             }
@@ -1127,9 +1196,11 @@ private constructor(
                  * An enum containing [Code]'s known values, as well as an [_UNKNOWN] member.
                  *
                  * An instance of [Code] can contain an unknown value in a couple of cases:
+                 *
                  * - It was deserialized from data that doesn't match any known member. For example,
                  *   if the SDK is on an older version than the API, then the API may respond with
                  *   new members that the SDK is unaware of.
+                 *
                  * - It was constructed with an arbitrary value using the [of] method.
                  */
                 enum class Value {
@@ -1263,9 +1334,11 @@ private constructor(
                  * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
                  *
                  * An instance of [Success] can contain an unknown value in a couple of cases:
+                 *
                  * - It was deserialized from data that doesn't match any known member. For example,
                  *   if the SDK is on an older version than the API, then the API may respond with
                  *   new members that the SDK is unaware of.
+                 *
                  * - It was constructed with an arbitrary value using the [of] method.
                  */
                 enum class Value {

@@ -37,7 +37,10 @@ interface ExperimentService {
         params: ExperimentAssignmentParams,
         requestOptions: RequestOptions = RequestOptions.none(),
     ): ExperimentAssignmentResponse =
-        assignment(params.toBuilder().experimentKey(experimentKey).build(), requestOptions)
+        assignment(
+            params.toBuilder().experimentKey(experimentKey).build(),
+            requestOptions,
+        )
 
     /** @see assignment */
     fun assignment(
@@ -77,7 +80,10 @@ interface ExperimentService {
             params: ExperimentAssignmentParams,
             requestOptions: RequestOptions = RequestOptions.none(),
         ): HttpResponseFor<ExperimentAssignmentResponse> =
-            assignment(params.toBuilder().experimentKey(experimentKey).build(), requestOptions)
+            assignment(
+                params.toBuilder().experimentKey(experimentKey).build(),
+                requestOptions,
+            )
 
         /** @see assignment */
         @MustBeClosed

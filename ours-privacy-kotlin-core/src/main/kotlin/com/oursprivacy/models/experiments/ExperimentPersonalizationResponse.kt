@@ -36,7 +36,12 @@ private constructor(
         @JsonProperty("personalizations")
         @ExcludeMissing
         personalizations: JsonField<List<Personalization>> = JsonMissing.of(),
-    ) : this(properties, success, personalizations, mutableMapOf())
+    ) : this(
+        properties,
+        success,
+        personalizations,
+        mutableMapOf(),
+    )
 
     /**
      * The visitor traits accumulated by your personalization property rules, keyed by property key.
@@ -157,7 +162,9 @@ private constructor(
          * instead. This method is primarily for setting the field to an undocumented or not yet
          * supported value.
          */
-        fun properties(properties: JsonField<Properties>) = apply { this.properties = properties }
+        fun properties(properties: JsonField<Properties>) = apply {
+            this.properties = properties
+        }
 
         fun success(success: Success) = success(JsonField.of(success))
 
@@ -167,7 +174,9 @@ private constructor(
          * You should usually call [Builder.success] with a well-typed [Success] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun success(success: JsonField<Success>) = apply { this.success = success }
+        fun success(success: JsonField<Success>) = apply {
+            this.success = success
+        }
 
         /**
          * Deprecated legacy personalization assignments. Current API responses omit this field; use
@@ -216,7 +225,9 @@ private constructor(
             this.additionalProperties.putAll(additionalProperties)
         }
 
-        fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+        fun removeAdditionalProperty(key: String) = apply {
+            additionalProperties.remove(key)
+        }
 
         fun removeAllAdditionalProperties(keys: Set<String>) = apply {
             keys.forEach(::removeAdditionalProperty)
@@ -237,8 +248,14 @@ private constructor(
          */
         fun build(): ExperimentPersonalizationResponse =
             ExperimentPersonalizationResponse(
-                checkRequired("properties", properties),
-                checkRequired("success", success),
+                checkRequired(
+                    "properties",
+                    properties,
+                ),
+                checkRequired(
+                    "success",
+                    success,
+                ),
                 (personalizations ?: JsonMissing.of()).map { it.toImmutable() },
                 additionalProperties.toMutableMap(),
             )
@@ -331,7 +348,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -378,8 +397,9 @@ private constructor(
          *
          * Used for best match union deserialization.
          */
-        internal fun validity(): Int =
-            additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+        internal fun validity(): Int = additionalProperties.count { (_, value) ->
+            !value.isNull() && !value.isMissing()
+        }
 
         override fun equals(other: Any?): Boolean {
             if (this === other) {
@@ -424,9 +444,11 @@ private constructor(
          * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
          *
          * An instance of [Success] can contain an unknown value in a couple of cases:
+         *
          * - It was deserialized from data that doesn't match any known member. For example, if the
          *   SDK is on an older version than the API, then the API may respond with new members that
          *   the SDK is unaware of.
+         *
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
@@ -711,7 +733,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun assignedAt(assignedAt: JsonField<Double>) = apply { this.assignedAt = assignedAt }
+            fun assignedAt(assignedAt: JsonField<Double>) = apply {
+                this.assignedAt = assignedAt
+            }
 
             fun experimentId(experimentId: String) = experimentId(JsonField.of(experimentId))
 
@@ -735,7 +759,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun variantId(variantId: JsonField<String>) = apply { this.variantId = variantId }
+            fun variantId(variantId: JsonField<String>) = apply {
+                this.variantId = variantId
+            }
 
             fun experimentKey(experimentKey: String?) =
                 experimentKey(JsonField.ofNullable(experimentKey))
@@ -791,7 +817,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -813,9 +841,18 @@ private constructor(
              */
             fun build(): Personalization =
                 Personalization(
-                    checkRequired("assignedAt", assignedAt),
-                    checkRequired("experimentId", experimentId),
-                    checkRequired("variantId", variantId),
+                    checkRequired(
+                        "assignedAt",
+                        assignedAt,
+                    ),
+                    checkRequired(
+                        "experimentId",
+                        experimentId,
+                    ),
+                    checkRequired(
+                        "variantId",
+                        variantId,
+                    ),
                     experimentKey,
                     experimentName,
                     variantName,

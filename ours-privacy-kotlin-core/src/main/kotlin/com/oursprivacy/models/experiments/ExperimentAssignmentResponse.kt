@@ -534,7 +534,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun success(success: JsonField<Success>) = apply { this.success = success }
+            fun success(success: JsonField<Success>) = apply {
+                this.success = success
+            }
 
             fun variantId(variantId: String) = variantId(JsonField.of(variantId))
 
@@ -545,7 +547,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun variantId(variantId: JsonField<String>) = apply { this.variantId = variantId }
+            fun variantId(variantId: JsonField<String>) = apply {
+                this.variantId = variantId
+            }
 
             fun experimentKey(experimentKey: String?) =
                 experimentKey(JsonField.ofNullable(experimentKey))
@@ -591,7 +595,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun isControl(isControl: JsonField<Boolean>) = apply { this.isControl = isControl }
+            fun isControl(isControl: JsonField<Boolean>) = apply {
+                this.isControl = isControl
+            }
 
             /**
              * Redirect destination for redirect (split-URL) variants — a same-domain relative path
@@ -608,7 +614,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun redirect(redirect: JsonField<String>) = apply { this.redirect = redirect }
+            fun redirect(redirect: JsonField<String>) = apply {
+                this.redirect = redirect
+            }
 
             fun type(type: String?) = type(JsonField.ofNullable(type))
 
@@ -619,7 +627,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun type(type: JsonField<String>) = apply { this.type = type }
+            fun type(type: JsonField<String>) = apply {
+                this.type = type
+            }
 
             fun variantName(variantName: String?) = variantName(JsonField.ofNullable(variantName))
 
@@ -647,7 +657,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -670,10 +682,22 @@ private constructor(
              */
             fun build(): UnionMember0 =
                 UnionMember0(
-                    checkRequired("experimentId", experimentId),
-                    checkRequired("inExperiment", inExperiment),
-                    checkRequired("success", success),
-                    checkRequired("variantId", variantId),
+                    checkRequired(
+                        "experimentId",
+                        experimentId,
+                    ),
+                    checkRequired(
+                        "inExperiment",
+                        inExperiment,
+                    ),
+                    checkRequired(
+                        "success",
+                        success,
+                    ),
+                    checkRequired(
+                        "variantId",
+                        variantId,
+                    ),
                     experimentKey,
                     experimentName,
                     isControl,
@@ -768,9 +792,11 @@ private constructor(
              * An enum containing [InExperiment]'s known values, as well as an [_UNKNOWN] member.
              *
              * An instance of [InExperiment] can contain an unknown value in a couple of cases:
+             *
              * - It was deserialized from data that doesn't match any known member. For example, if
              *   the SDK is on an older version than the API, then the API may respond with new
              *   members that the SDK is unaware of.
+             *
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
@@ -899,9 +925,11 @@ private constructor(
              * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
              *
              * An instance of [Success] can contain an unknown value in a couple of cases:
+             *
              * - It was deserialized from data that doesn't match any known member. For example, if
              *   the SDK is on an older version than the API, then the API may respond with new
              *   members that the SDK is unaware of.
+             *
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
@@ -1055,7 +1083,11 @@ private constructor(
             @ExcludeMissing
             inExperiment: JsonField<InExperiment> = JsonMissing.of(),
             @JsonProperty("success") @ExcludeMissing success: JsonField<Success> = JsonMissing.of(),
-        ) : this(inExperiment, success, mutableMapOf())
+        ) : this(
+            inExperiment,
+            success,
+            mutableMapOf(),
+        )
 
         /**
          * @throws OursPrivacyInvalidDataException if the JSON field has an unexpected type or is
@@ -1147,7 +1179,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun success(success: JsonField<Success>) = apply { this.success = success }
+            fun success(success: JsonField<Success>) = apply {
+                this.success = success
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -1162,7 +1196,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -1183,8 +1219,14 @@ private constructor(
              */
             fun build(): UnionMember1 =
                 UnionMember1(
-                    checkRequired("inExperiment", inExperiment),
-                    checkRequired("success", success),
+                    checkRequired(
+                        "inExperiment",
+                        inExperiment,
+                    ),
+                    checkRequired(
+                        "success",
+                        success,
+                    ),
                     additionalProperties.toMutableMap(),
                 )
         }
@@ -1256,9 +1298,11 @@ private constructor(
              * An enum containing [InExperiment]'s known values, as well as an [_UNKNOWN] member.
              *
              * An instance of [InExperiment] can contain an unknown value in a couple of cases:
+             *
              * - It was deserialized from data that doesn't match any known member. For example, if
              *   the SDK is on an older version than the API, then the API may respond with new
              *   members that the SDK is unaware of.
+             *
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
@@ -1387,9 +1431,11 @@ private constructor(
              * An enum containing [Success]'s known values, as well as an [_UNKNOWN] member.
              *
              * An instance of [Success] can contain an unknown value in a couple of cases:
+             *
              * - It was deserialized from data that doesn't match any known member. For example, if
              *   the SDK is on an older version than the API, then the API may respond with new
              *   members that the SDK is unaware of.
+             *
              * - It was constructed with an arbitrary value using the [of] method.
              */
             enum class Value {
