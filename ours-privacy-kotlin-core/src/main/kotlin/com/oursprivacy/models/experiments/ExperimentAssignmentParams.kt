@@ -143,7 +143,9 @@ private constructor(
         /**
          * The experiment's stable key. Surfaced in the dashboard under each experiment's setup tab.
          */
-        fun experimentKey(experimentKey: String?) = apply { this.experimentKey = experimentKey }
+        fun experimentKey(experimentKey: String?) = apply {
+            this.experimentKey = experimentKey
+        }
 
         /**
          * Sets the entire request body.
@@ -155,13 +157,17 @@ private constructor(
          * - [context]
          * - [trackImpression]
          */
-        fun body(body: Body) = apply { this.body = body.toBuilder() }
+        fun body(body: Body) = apply {
+            this.body = body.toBuilder()
+        }
 
         /**
          * The experiment token (`exp_*`) for the experiment settings holding this experiment.
          * Available from the dashboard.
          */
-        fun token(token: String) = apply { body.token(token) }
+        fun token(token: String) = apply {
+            body.token(token)
+        }
 
         /**
          * Sets [Builder.token] to an arbitrary JSON value.
@@ -169,14 +175,18 @@ private constructor(
          * You should usually call [Builder.token] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun token(token: JsonField<String>) = apply { body.token(token) }
+        fun token(token: JsonField<String>) = apply {
+            body.token(token)
+        }
 
         /**
          * Stable identifier for the visitor — typically the Ours visitor id from your browser
          * cookie, or your own server-side user id if you keep the same id consistent across browser
          * and server.
          */
-        fun visitorId(visitorId: String) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: String) = apply {
+            body.visitorId(visitorId)
+        }
 
         /**
          * Sets [Builder.visitorId] to an arbitrary JSON value.
@@ -185,13 +195,17 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
-        fun visitorId(visitorId: JsonField<String>) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: JsonField<String>) = apply {
+            body.visitorId(visitorId)
+        }
 
         /**
          * Optional page context for URL + query-param eligibility. Variant bucketing is
          * deterministic on `visitor_id` regardless of context.
          */
-        fun context(context: Context?) = apply { body.context(context) }
+        fun context(context: Context?) = apply {
+            body.context(context)
+        }
 
         /**
          * Sets [Builder.context] to an arbitrary JSON value.
@@ -199,7 +213,9 @@ private constructor(
          * You should usually call [Builder.context] with a well-typed [Context] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun context(context: JsonField<Context>) = apply { body.context(context) }
+        fun context(context: JsonField<Context>) = apply {
+            body.context(context)
+        }
 
         /**
          * When true (default), an `$experiment_impression` event is enqueued and the visitor's
@@ -233,7 +249,10 @@ private constructor(
         }
 
         fun putAdditionalBodyProperty(key: String, value: JsonValue) = apply {
-            body.putAdditionalProperty(key, value)
+            body.putAdditionalProperty(
+                key,
+                value,
+            )
         }
 
         fun putAllAdditionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) =
@@ -241,7 +260,9 @@ private constructor(
                 body.putAllAdditionalProperties(additionalBodyProperties)
             }
 
-        fun removeAdditionalBodyProperty(key: String) = apply { body.removeAdditionalProperty(key) }
+        fun removeAdditionalBodyProperty(key: String) = apply {
+            body.removeAdditionalProperty(key)
+        }
 
         fun removeAllAdditionalBodyProperties(keys: Set<String>) = apply {
             body.removeAllAdditionalProperties(keys)
@@ -289,7 +310,9 @@ private constructor(
             this.additionalHeaders.replaceAll(additionalHeaders)
         }
 
-        fun removeAdditionalHeaders(name: String) = apply { additionalHeaders.remove(name) }
+        fun removeAdditionalHeaders(name: String) = apply {
+            additionalHeaders.remove(name)
+        }
 
         fun removeAllAdditionalHeaders(names: Set<String>) = apply {
             additionalHeaders.removeAll(names)
@@ -339,7 +362,9 @@ private constructor(
                 this.additionalQueryParams.replaceAll(additionalQueryParams)
             }
 
-        fun removeAdditionalQueryParams(key: String) = apply { additionalQueryParams.remove(key) }
+        fun removeAdditionalQueryParams(key: String) = apply {
+            additionalQueryParams.remove(key)
+        }
 
         fun removeAllAdditionalQueryParams(keys: Set<String>) = apply {
             additionalQueryParams.removeAll(keys)
@@ -399,7 +424,13 @@ private constructor(
             @JsonProperty("track_impression")
             @ExcludeMissing
             trackImpression: JsonField<Boolean> = JsonMissing.of(),
-        ) : this(token, visitorId, context, trackImpression, mutableMapOf())
+        ) : this(
+            token,
+            visitorId,
+            context,
+            trackImpression,
+            mutableMapOf(),
+        )
 
         /**
          * The experiment token (`exp_*`) for the experiment settings holding this experiment.
@@ -526,7 +557,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun token(token: JsonField<String>) = apply { this.token = token }
+            fun token(token: JsonField<String>) = apply {
+                this.token = token
+            }
 
             /**
              * Stable identifier for the visitor — typically the Ours visitor id from your browser
@@ -542,7 +575,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun visitorId(visitorId: JsonField<String>) = apply { this.visitorId = visitorId }
+            fun visitorId(visitorId: JsonField<String>) = apply {
+                this.visitorId = visitorId
+            }
 
             /**
              * Optional page context for URL + query-param eligibility. Variant bucketing is
@@ -557,7 +592,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun context(context: JsonField<Context>) = apply { this.context = context }
+            fun context(context: JsonField<Context>) = apply {
+                this.context = context
+            }
 
             /**
              * When true (default), an `$experiment_impression` event is enqueued and the visitor's
@@ -599,7 +636,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -620,8 +659,14 @@ private constructor(
              */
             fun build(): Body =
                 Body(
-                    checkRequired("token", token),
-                    checkRequired("visitorId", visitorId),
+                    checkRequired(
+                        "token",
+                        token,
+                    ),
+                    checkRequired(
+                        "visitorId",
+                        visitorId,
+                    ),
                     context,
                     trackImpression,
                     additionalProperties.toMutableMap(),
@@ -710,7 +755,11 @@ private constructor(
         private constructor(
             @JsonProperty("search") @ExcludeMissing search: JsonField<String> = JsonMissing.of(),
             @JsonProperty("url") @ExcludeMissing url: JsonField<String> = JsonMissing.of(),
-        ) : this(search, url, mutableMapOf())
+        ) : this(
+            search,
+            url,
+            mutableMapOf(),
+        )
 
         /**
          * The current query string (e.g. `?utm_source=meta`). When provided, the experiment's
@@ -791,7 +840,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun search(search: JsonField<String>) = apply { this.search = search }
+            fun search(search: JsonField<String>) = apply {
+                this.search = search
+            }
 
             /**
              * The current page URL. When provided, the experiment's URL patterns are evaluated for
@@ -807,7 +858,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun url(url: JsonField<String>) = apply { this.url = url }
+            fun url(url: JsonField<String>) = apply {
+                this.url = url
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -822,7 +875,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -833,7 +888,12 @@ private constructor(
              *
              * Further updates to this [Builder] will not mutate the returned instance.
              */
-            fun build(): Context = Context(search, url, additionalProperties.toMutableMap())
+            fun build(): Context =
+                Context(
+                    search,
+                    url,
+                    additionalProperties.toMutableMap(),
+                )
         }
 
         private var validated: Boolean = false

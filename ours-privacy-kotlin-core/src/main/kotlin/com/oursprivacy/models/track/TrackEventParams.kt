@@ -308,13 +308,17 @@ private constructor(
          * - [email]
          * - etc.
          */
-        fun body(body: Body) = apply { this.body = body.toBuilder() }
+        fun body(body: Body) = apply {
+            this.body = body.toBuilder()
+        }
 
         /**
          * The token for your Source. You can find this in the dashboard. Leading and trailing
          * whitespace is removed before validation.
          */
-        fun token(token: String) = apply { body.token(token) }
+        fun token(token: String) = apply {
+            body.token(token)
+        }
 
         /**
          * Sets [Builder.token] to an arbitrary JSON value.
@@ -322,13 +326,17 @@ private constructor(
          * You should usually call [Builder.token] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun token(token: JsonField<String>) = apply { body.token(token) }
+        fun token(token: JsonField<String>) = apply {
+            body.token(token)
+        }
 
         /**
          * The name of the event you're tracking. This must be whitelisted in the Ours dashboard.
          * Leading and trailing whitespace is removed before validation.
          */
-        fun event(event: String) = apply { body.event(event) }
+        fun event(event: String) = apply {
+            body.event(event)
+        }
 
         /**
          * Sets [Builder.event] to an arbitrary JSON value.
@@ -336,7 +344,9 @@ private constructor(
          * You should usually call [Builder.event] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun event(event: JsonField<String>) = apply { body.event(event) }
+        fun event(event: JsonField<String>) = apply {
+            body.event(event)
+        }
 
         /**
          * These properties are used throughout the Ours app to pass known values onto destinations
@@ -363,7 +373,9 @@ private constructor(
          * Non-string input is converted to text before validation; clients should send a string.
          * Leading and trailing whitespace is removed before validation.
          */
-        fun distinctId(distinctId: String?) = apply { body.distinctId(distinctId) }
+        fun distinctId(distinctId: String?) = apply {
+            body.distinctId(distinctId)
+        }
 
         /**
          * Sets [Builder.distinctId] to an arbitrary JSON value.
@@ -372,7 +384,9 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
-        fun distinctId(distinctId: JsonField<String>) = apply { body.distinctId(distinctId) }
+        fun distinctId(distinctId: JsonField<String>) = apply {
+            body.distinctId(distinctId)
+        }
 
         /**
          * The email address of a user. When visitorId is absent and externalId does not resolve a
@@ -380,7 +394,9 @@ private constructor(
          * try userProperties.phone_number before creating a new visitor. Leading and trailing
          * whitespace is removed before validation.
          */
-        fun email(email: String?) = apply { body.email(email) }
+        fun email(email: String?) = apply {
+            body.email(email)
+        }
 
         /**
          * Sets [Builder.email] to an arbitrary JSON value.
@@ -388,7 +404,9 @@ private constructor(
          * You should usually call [Builder.email] with a well-typed [String] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun email(email: JsonField<String>) = apply { body.email(email) }
+        fun email(email: JsonField<String>) = apply {
+            body.email(email)
+        }
 
         /**
          * Any additional event properties you want to pass along. Use at most 200 nonempty property
@@ -420,7 +438,9 @@ private constructor(
          * Non-string input is converted to text before validation; clients should send a string.
          * Leading and trailing whitespace is removed before validation.
          */
-        fun externalId(externalId: String?) = apply { body.externalId(externalId) }
+        fun externalId(externalId: String?) = apply {
+            body.externalId(externalId)
+        }
 
         /**
          * Sets [Builder.externalId] to an arbitrary JSON value.
@@ -429,7 +449,9 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
-        fun externalId(externalId: JsonField<String>) = apply { body.externalId(externalId) }
+        fun externalId(externalId: JsonField<String>) = apply {
+            body.externalId(externalId)
+        }
 
         /** Deprecated and ignored. Accepted so existing clients keep working. */
         @Deprecated("deprecated")
@@ -453,7 +475,9 @@ private constructor(
          * The time at which the event occurred in milliseconds since UTC epoch. Times older than
          * one year are recorded as exactly one year ago, and future times as now.
          */
-        fun time(time: Double?) = apply { body.time(time) }
+        fun time(time: Double?) = apply {
+            body.time(time)
+        }
 
         /**
          * Alias for [Builder.time].
@@ -468,7 +492,9 @@ private constructor(
          * You should usually call [Builder.time] with a well-typed [Double] value instead. This
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
-        fun time(time: JsonField<Double>) = apply { body.time(time) }
+        fun time(time: JsonField<Double>) = apply {
+            body.time(time)
+        }
 
         /**
          * The Ours Visitor ID stored in local storage and cookies on your web properties. When
@@ -477,7 +503,10 @@ private constructor(
          * right visitor without any lookup overhead. visitorId takes precedence over the deprecated
          * userId alias. Leading and trailing whitespace is removed before validation.
          */
-        @Deprecated("deprecated") fun userId(userId: String?) = apply { body.userId(userId) }
+        @Deprecated("deprecated")
+        fun userId(userId: String?) = apply {
+            body.userId(userId)
+        }
 
         /**
          * Sets [Builder.userId] to an arbitrary JSON value.
@@ -486,7 +515,9 @@ private constructor(
          * method is primarily for setting the field to an undocumented or not yet supported value.
          */
         @Deprecated("deprecated")
-        fun userId(userId: JsonField<String>) = apply { body.userId(userId) }
+        fun userId(userId: JsonField<String>) = apply {
+            body.userId(userId)
+        }
 
         /**
          * Properties to set on the visitor. (optional) You can also update these properties via the
@@ -514,7 +545,9 @@ private constructor(
          * right visitor without any lookup overhead. visitorId takes precedence over the deprecated
          * userId alias. Leading and trailing whitespace is removed before validation.
          */
-        fun visitorId(visitorId: String?) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: String?) = apply {
+            body.visitorId(visitorId)
+        }
 
         /**
          * Sets [Builder.visitorId] to an arbitrary JSON value.
@@ -523,14 +556,19 @@ private constructor(
          * This method is primarily for setting the field to an undocumented or not yet supported
          * value.
          */
-        fun visitorId(visitorId: JsonField<String>) = apply { body.visitorId(visitorId) }
+        fun visitorId(visitorId: JsonField<String>) = apply {
+            body.visitorId(visitorId)
+        }
 
         fun additionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) = apply {
             body.additionalProperties(additionalBodyProperties)
         }
 
         fun putAdditionalBodyProperty(key: String, value: JsonValue) = apply {
-            body.putAdditionalProperty(key, value)
+            body.putAdditionalProperty(
+                key,
+                value,
+            )
         }
 
         fun putAllAdditionalBodyProperties(additionalBodyProperties: Map<String, JsonValue>) =
@@ -538,7 +576,9 @@ private constructor(
                 body.putAllAdditionalProperties(additionalBodyProperties)
             }
 
-        fun removeAdditionalBodyProperty(key: String) = apply { body.removeAdditionalProperty(key) }
+        fun removeAdditionalBodyProperty(key: String) = apply {
+            body.removeAdditionalProperty(key)
+        }
 
         fun removeAllAdditionalBodyProperties(keys: Set<String>) = apply {
             body.removeAllAdditionalProperties(keys)
@@ -586,7 +626,9 @@ private constructor(
             this.additionalHeaders.replaceAll(additionalHeaders)
         }
 
-        fun removeAdditionalHeaders(name: String) = apply { additionalHeaders.remove(name) }
+        fun removeAdditionalHeaders(name: String) = apply {
+            additionalHeaders.remove(name)
+        }
 
         fun removeAllAdditionalHeaders(names: Set<String>) = apply {
             additionalHeaders.removeAll(names)
@@ -636,7 +678,9 @@ private constructor(
                 this.additionalQueryParams.replaceAll(additionalQueryParams)
             }
 
-        fun removeAdditionalQueryParams(key: String) = apply { additionalQueryParams.remove(key) }
+        fun removeAdditionalQueryParams(key: String) = apply {
+            additionalQueryParams.remove(key)
+        }
 
         fun removeAllAdditionalQueryParams(keys: Set<String>) = apply {
             additionalQueryParams.removeAll(keys)
@@ -656,7 +700,11 @@ private constructor(
          * @throws IllegalStateException if any required field is unset.
          */
         fun build(): TrackEventParams =
-            TrackEventParams(body.build(), additionalHeaders.build(), additionalQueryParams.build())
+            TrackEventParams(
+                body.build(),
+                additionalHeaders.build(),
+                additionalQueryParams.build(),
+            )
     }
 
     fun _body(): Body = body
@@ -1029,7 +1077,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun token(token: JsonField<String>) = apply { this.token = token }
+            fun token(token: JsonField<String>) = apply {
+                this.token = token
+            }
 
             /**
              * The name of the event you're tracking. This must be whitelisted in the Ours
@@ -1044,7 +1094,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun event(event: JsonField<String>) = apply { this.event = event }
+            fun event(event: JsonField<String>) = apply {
+                this.event = event
+            }
 
             /**
              * These properties are used throughout the Ours app to pass known values onto
@@ -1080,7 +1132,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun distinctId(distinctId: JsonField<String>) = apply { this.distinctId = distinctId }
+            fun distinctId(distinctId: JsonField<String>) = apply {
+                this.distinctId = distinctId
+            }
 
             /**
              * The email address of a user. When visitorId is absent and externalId does not resolve
@@ -1097,7 +1151,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun email(email: JsonField<String>) = apply { this.email = email }
+            fun email(email: JsonField<String>) = apply {
+                this.email = email
+            }
 
             /**
              * Any additional event properties you want to pass along. Use at most 200 nonempty
@@ -1137,7 +1193,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun externalId(externalId: JsonField<String>) = apply { this.externalId = externalId }
+            fun externalId(externalId: JsonField<String>) = apply {
+                this.externalId = externalId
+            }
 
             /** Deprecated and ignored. Accepted so existing clients keep working. */
             @Deprecated("deprecated")
@@ -1176,7 +1234,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun time(time: JsonField<Double>) = apply { this.time = time }
+            fun time(time: JsonField<Double>) = apply {
+                this.time = time
+            }
 
             /**
              * The Ours Visitor ID stored in local storage and cookies on your web properties. When
@@ -1197,7 +1257,9 @@ private constructor(
              * supported value.
              */
             @Deprecated("deprecated")
-            fun userId(userId: JsonField<String>) = apply { this.userId = userId }
+            fun userId(userId: JsonField<String>) = apply {
+                this.userId = userId
+            }
 
             /**
              * Properties to set on the visitor. (optional) You can also update these properties via
@@ -1234,7 +1296,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun visitorId(visitorId: JsonField<String>) = apply { this.visitorId = visitorId }
+            fun visitorId(visitorId: JsonField<String>) = apply {
+                this.visitorId = visitorId
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -1249,7 +1313,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -1270,8 +1336,14 @@ private constructor(
              */
             fun build(): Body =
                 Body(
-                    checkRequired("token", token),
-                    checkRequired("event", event),
+                    checkRequired(
+                        "token",
+                        token,
+                    ),
+                    checkRequired(
+                        "event",
+                        event,
+                    ),
                     defaultProperties,
                     distinctId,
                     email,
@@ -3739,7 +3811,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun adId(adId: JsonField<String>) = apply { this.adId = adId }
+            fun adId(adId: JsonField<String>) = apply {
+                this.adId = adId
+            }
 
             /**
              * The platform ad id resolved by the Ours server for this event. Ex: 120212 Non-string
@@ -3850,7 +3924,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun adct(adct: JsonField<String>) = apply { this.adct = adct }
+            fun adct(adct: JsonField<String>) = apply {
+                this.adct = adct
+            }
 
             /**
              * The Admitad (Mitgo) affiliate Click ID. Ex: admitad_uid_abc123 Leading and trailing
@@ -3865,7 +3941,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun admitadUid(admitadUid: JsonField<String>) = apply { this.admitadUid = admitadUid }
+            fun admitadUid(admitadUid: JsonField<String>) = apply {
+                this.admitadUid = admitadUid
+            }
 
             /**
              * The adset id detected in the session. This is set by the web sdk automatically.
@@ -3880,7 +3958,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun adsetId(adsetId: JsonField<String>) = apply { this.adsetId = adsetId }
+            fun adsetId(adsetId: JsonField<String>) = apply {
+                this.adsetId = adsetId
+            }
 
             /**
              * The raw Affiliatly tracking cookie value (affiliatly_v3), set by the Affiliatly
@@ -3915,7 +3995,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun alart(alart: JsonField<String>) = apply { this.alart = alart }
+            fun alart(alart: JsonField<String>) = apply {
+                this.alart = alart
+            }
 
             /**
              * The AppLovin aleid query parameter. Ex: aleid123 Leading and trailing whitespace is
@@ -3930,7 +4012,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun aleid(aleid: JsonField<String>) = apply { this.aleid = aleid }
+            fun aleid(aleid: JsonField<String>) = apply {
+                this.aleid = aleid
+            }
 
             /**
              * The AppLovin pixel cookie value (_axwrt). Web-only. Leading and trailing whitespace
@@ -3945,7 +4029,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun axwrt(axwrt: JsonField<String>) = apply { this.axwrt = axwrt }
+            fun axwrt(axwrt: JsonField<String>) = apply {
+                this.axwrt = axwrt
+            }
 
             /**
              * The Basis DSP Click ID. Ex: basis_cid123 Leading and trailing whitespace is removed
@@ -3960,7 +4046,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun basisCid(basisCid: JsonField<String>) = apply { this.basisCid = basisCid }
+            fun basisCid(basisCid: JsonField<String>) = apply {
+                this.basisCid = basisCid
+            }
 
             /**
              * The Beeswax (FreeWheel Buyer Cloud) auction ID, captured from the `{{AUCTION_ID}}`
@@ -4047,7 +4135,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun campaignId(campaignId: JsonField<String>) = apply { this.campaignId = campaignId }
+            fun campaignId(campaignId: JsonField<String>) = apply {
+                this.campaignId = campaignId
+            }
 
             /**
              * The Click ID. Ex: clickid123 Leading and trailing whitespace is removed before
@@ -4062,7 +4152,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun clickid(clickid: JsonField<String>) = apply { this.clickid = clickid }
+            fun clickid(clickid: JsonField<String>) = apply {
+                this.clickid = clickid
+            }
 
             /**
              * The Generic Click ID. Ex: clid123 Leading and trailing whitespace is removed before
@@ -4077,7 +4169,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun clid(clid: JsonField<String>) = apply { this.clid = clid }
+            fun clid(clid: JsonField<String>) = apply {
+                this.clid = clid
+            }
 
             /**
              * The architecture of the CPU. Ex: amd64 Leading and trailing whitespace is removed
@@ -4110,7 +4204,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun currentUrl(currentUrl: JsonField<String>) = apply { this.currentUrl = currentUrl }
+            fun currentUrl(currentUrl: JsonField<String>) = apply {
+                this.currentUrl = currentUrl
+            }
 
             /**
              * The DoubleClick Click ID. Ex: dclid123 Leading and trailing whitespace is removed
@@ -4125,7 +4221,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun dclid(dclid: JsonField<String>) = apply { this.dclid = dclid }
+            fun dclid(dclid: JsonField<String>) = apply {
+                this.dclid = dclid
+            }
 
             /**
              * The model of the device. Ex: iPhone Leading and trailing whitespace is removed before
@@ -4157,7 +4255,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun deviceType(deviceType: JsonField<String>) = apply { this.deviceType = deviceType }
+            fun deviceType(deviceType: JsonField<String>) = apply {
+                this.deviceType = deviceType
+            }
 
             /**
              * The vendor of the device. Ex: Apple Leading and trailing whitespace is removed before
@@ -4197,7 +4297,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun duration(duration: JsonField<Double>) = apply { this.duration = duration }
+            fun duration(duration: JsonField<Double>) = apply {
+                this.duration = duration
+            }
 
             /**
              * The browser's encoding. Ex: UTF-8 Leading and trailing whitespace is removed before
@@ -4212,7 +4314,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun encoding(encoding: JsonField<String>) = apply { this.encoding = encoding }
+            fun encoding(encoding: JsonField<String>) = apply {
+                this.encoding = encoding
+            }
 
             /**
              * The name of the browser engine. Ex: Blink Leading and trailing whitespace is removed
@@ -4227,7 +4331,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun engineName(engineName: JsonField<String>) = apply { this.engineName = engineName }
+            fun engineName(engineName: JsonField<String>) = apply {
+                this.engineName = engineName
+            }
 
             /**
              * The version of the browser engine. Ex: 114.0 Leading and trailing whitespace is
@@ -4260,7 +4366,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun epik(epik: JsonField<String>) = apply { this.epik = epik }
+            fun epik(epik: JsonField<String>) = apply {
+                this.epik = epik
+            }
 
             /**
              * Facebook Click ID with prefix format for Conversions API tracking. Ex:
@@ -4276,7 +4384,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun fbc(fbc: JsonField<String>) = apply { this.fbc = fbc }
+            fun fbc(fbc: JsonField<String>) = apply {
+                this.fbc = fbc
+            }
 
             /**
              * Raw Facebook Click ID query parameter without prefix from ad clicks. Ex:
@@ -4292,7 +4402,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun fbclid(fbclid: JsonField<String>) = apply { this.fbclid = fbclid }
+            fun fbclid(fbclid: JsonField<String>) = apply {
+                this.fbclid = fbclid
+            }
 
             /**
              * Facebook Browser ID parameter for identifying browsers and attributing events. Ex:
@@ -4308,7 +4420,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun fbp(fbp: JsonField<String>) = apply { this.fbp = fbp }
+            fun fbp(fbp: JsonField<String>) = apply {
+                this.fbp = fbp
+            }
 
             /** Deprecated */
             fun fv(fv: Boolean?) = fv(JsonField.ofNullable(fv))
@@ -4327,7 +4441,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun fv(fv: JsonField<Boolean>) = apply { this.fv = fv }
+            fun fv(fv: JsonField<Boolean>) = apply {
+                this.fv = fv
+            }
 
             /**
              * The Google Ads campaign id that Google auto-tagging appends to ad clicks. Ex:
@@ -4361,7 +4477,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gadSource(gadSource: JsonField<String>) = apply { this.gadSource = gadSource }
+            fun gadSource(gadSource: JsonField<String>) = apply {
+                this.gadSource = gadSource
+            }
 
             /**
              * The Google Braid ID. Ex: gbraid123 Leading and trailing whitespace is removed before
@@ -4376,7 +4494,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gbraid(gbraid: JsonField<String>) = apply { this.gbraid = gbraid }
+            fun gbraid(gbraid: JsonField<String>) = apply {
+                this.gbraid = gbraid
+            }
 
             /**
              * The Growth Channel tracking ID, captured from the `gc_ref_id` URL parameter.
@@ -4393,7 +4513,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gcRefId(gcRefId: JsonField<String>) = apply { this.gcRefId = gcRefId }
+            fun gcRefId(gcRefId: JsonField<String>) = apply {
+                this.gcRefId = gcRefId
+            }
 
             /**
              * The Google Click ID. Ex: gclid123 Leading and trailing whitespace is removed before
@@ -4408,7 +4530,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gclid(gclid: JsonField<String>) = apply { this.gclid = gclid }
+            fun gclid(gclid: JsonField<String>) = apply {
+                this.gclid = gclid
+            }
 
             /**
              * The Gravity attribution ID, captured from the `graid` URL parameter on the landing
@@ -4424,7 +4548,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun graid(graid: JsonField<String>) = apply { this.graid = graid }
+            fun graid(graid: JsonField<String>) = apply {
+                this.graid = graid
+            }
 
             /**
              * The Gravity click ID, captured from the `grclid` URL parameter that Gravity
@@ -4440,7 +4566,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun grclid(grclid: JsonField<String>) = apply { this.grclid = grclid }
+            fun grclid(grclid: JsonField<String>) = apply {
+                this.grclid = grclid
+            }
 
             /**
              * The host of the current page. Ex: example.com Leading and trailing whitespace is
@@ -4455,7 +4583,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun host(host: JsonField<String>) = apply { this.host = host }
+            fun host(host: JsonField<String>) = apply {
+                this.host = host
+            }
 
             /** Whether the user is in an iframe. Ex: true */
             fun iframe(iframe: Boolean?) = iframe(JsonField.ofNullable(iframe))
@@ -4474,7 +4604,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun iframe(iframe: JsonField<Boolean>) = apply { this.iframe = iframe }
+            fun iframe(iframe: JsonField<Boolean>) = apply {
+                this.iframe = iframe
+            }
 
             /**
              * The Impact Click ID reference. Ex: im_ref123 Leading and trailing whitespace is
@@ -4489,7 +4621,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun imRef(imRef: JsonField<String>) = apply { this.imRef = imRef }
+            fun imRef(imRef: JsonField<String>) = apply {
+                this.imRef = imRef
+            }
 
             /**
              * The IP address of the user. Ex: 127.0.0.1 Leading and trailing whitespace is removed
@@ -4504,7 +4638,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun ip(ip: JsonField<String>) = apply { this.ip = ip }
+            fun ip(ip: JsonField<String>) = apply {
+                this.ip = ip
+            }
 
             /**
              * The Impact Click ID. Ex: irclickid123 Leading and trailing whitespace is removed
@@ -4519,7 +4655,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun irclickid(irclickid: JsonField<String>) = apply { this.irclickid = irclickid }
+            fun irclickid(irclickid: JsonField<String>) = apply {
+                this.irclickid = irclickid
+            }
 
             /** Any JSON value: string, number, boolean, array, object, or null. */
             fun isBot(isBot: IsBot?) = isBot(JsonField.ofNullable(isBot))
@@ -4531,7 +4669,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun isBot(isBot: JsonField<IsBot>) = apply { this.isBot = isBot }
+            fun isBot(isBot: JsonField<IsBot>) = apply {
+                this.isBot = isBot
+            }
 
             /** Alias for calling [isBot] with `IsBot.ofString(string)`. */
             fun isBot(string: String) = isBot(IsBot.ofString(string))
@@ -4620,7 +4760,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun liFatId(liFatId: JsonField<String>) = apply { this.liFatId = liFatId }
+            fun liFatId(liFatId: JsonField<String>) = apply {
+                this.liFatId = liFatId
+            }
 
             /**
              * The Microsoft Click ID. Ex: msclkid123 Leading and trailing whitespace is removed
@@ -4635,7 +4777,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun msclkid(msclkid: JsonField<String>) = apply { this.msclkid = msclkid }
+            fun msclkid(msclkid: JsonField<String>) = apply {
+                this.msclkid = msclkid
+            }
 
             /**
              * The NextDoor Click ID. Ex: ndclid123 Leading and trailing whitespace is removed
@@ -4650,7 +4794,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ndclid(ndclid: JsonField<String>) = apply { this.ndclid = ndclid }
+            fun ndclid(ndclid: JsonField<String>) = apply {
+                this.ndclid = ndclid
+            }
 
             /** Deprecated */
             fun newS(newS: Boolean?) = newS(JsonField.ofNullable(newS))
@@ -4669,7 +4815,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun newS(newS: JsonField<Boolean>) = apply { this.newS = newS }
+            fun newS(newS: JsonField<Boolean>) = apply {
+                this.newS = newS
+            }
 
             /**
              * The Outbrain click ID, captured from the `ob_click_id` URL parameter (Outbrain
@@ -4685,7 +4833,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun obClickId(obClickId: JsonField<String>) = apply { this.obClickId = obClickId }
+            fun obClickId(obClickId: JsonField<String>) = apply {
+                this.obClickId = obClickId
+            }
 
             /**
              * The OpenAI Ads privacy-preserving reference, captured from the `oppref` URL parameter
@@ -4702,7 +4852,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun oppref(oppref: JsonField<String>) = apply { this.oppref = oppref }
+            fun oppref(oppref: JsonField<String>) = apply {
+                this.oppref = oppref
+            }
 
             /**
              * The name of the operating system. Ex: Windows Leading and trailing whitespace is
@@ -4717,7 +4869,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun osName(osName: JsonField<String>) = apply { this.osName = osName }
+            fun osName(osName: JsonField<String>) = apply {
+                this.osName = osName
+            }
 
             /**
              * The version of the operating system. Ex: 10.0 Leading and trailing whitespace is
@@ -4732,7 +4886,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun osVersion(osVersion: JsonField<String>) = apply { this.osVersion = osVersion }
+            fun osVersion(osVersion: JsonField<String>) = apply {
+                this.osVersion = osVersion
+            }
 
             /**
              * The Ours ad tag from the ours_ad query parameter, as platform.campaign.adset.ad. Ex:
@@ -4749,7 +4905,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun oursAd(oursAd: JsonField<String>) = apply { this.oursAd = oursAd }
+            fun oursAd(oursAd: JsonField<String>) = apply {
+                this.oursAd = oursAd
+            }
 
             /** A random set of numbers for the page load */
             fun pageHash(pageHash: Double?) = pageHash(JsonField.ofNullable(pageHash))
@@ -4768,7 +4926,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun pageHash(pageHash: JsonField<Double>) = apply { this.pageHash = pageHash }
+            fun pageHash(pageHash: JsonField<Double>) = apply {
+                this.pageHash = pageHash
+            }
 
             /**
              * The pathname of the current page. Ex: /home Leading and trailing whitespace is
@@ -4783,7 +4943,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun pathname(pathname: JsonField<String>) = apply { this.pathname = pathname }
+            fun pathname(pathname: JsonField<String>) = apply {
+                this.pathname = pathname
+            }
 
             /**
              * The Quora Click ID. Ex: qclid123 Leading and trailing whitespace is removed before
@@ -4798,7 +4960,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun qclid(qclid: JsonField<String>) = apply { this.qclid = qclid }
+            fun qclid(qclid: JsonField<String>) = apply {
+                this.qclid = qclid
+            }
 
             /**
              * The Reddit Click ID. Ex: rdt_cid123 Leading and trailing whitespace is removed before
@@ -4813,7 +4977,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun rdtCid(rdtCid: JsonField<String>) = apply { this.rdtCid = rdtCid }
+            fun rdtCid(rdtCid: JsonField<String>) = apply {
+                this.rdtCid = rdtCid
+            }
 
             /** The time an Ours server received the event, in ISO 8601 UTC */
             fun receivedAt(receivedAt: String?) = receivedAt(JsonField.ofNullable(receivedAt))
@@ -4825,7 +4991,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun receivedAt(receivedAt: JsonField<String>) = apply { this.receivedAt = receivedAt }
+            fun receivedAt(receivedAt: JsonField<String>) = apply {
+                this.receivedAt = receivedAt
+            }
 
             /**
              * The referrer URL of the current page Leading and trailing whitespace is removed
@@ -4840,7 +5008,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun referrer(referrer: JsonField<String>) = apply { this.referrer = referrer }
+            fun referrer(referrer: JsonField<String>) = apply {
+                this.referrer = referrer
+            }
 
             /**
              * The referring domain of the current page Leading and trailing whitespace is removed
@@ -4874,7 +5044,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun renshuUid(renshuUid: JsonField<String>) = apply { this.renshuUid = renshuUid }
+            fun renshuUid(renshuUid: JsonField<String>) = apply {
+                this.renshuUid = renshuUid
+            }
 
             /**
              * The StackAdapt Tracking ID. Ex: sacid123 Leading and trailing whitespace is removed
@@ -4889,7 +5061,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun sacid(sacid: JsonField<String>) = apply { this.sacid = sacid }
+            fun sacid(sacid: JsonField<String>) = apply {
+                this.sacid = sacid
+            }
 
             /**
              * The Snapchat Click ID. Ex: sccid123 Leading and trailing whitespace is removed before
@@ -4904,7 +5078,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun sccid(sccid: JsonField<String>) = apply { this.sccid = sccid }
+            fun sccid(sccid: JsonField<String>) = apply {
+                this.sccid = sccid
+            }
 
             /** The height of the screen. Ex: 1080 */
             fun screenHeight(screenHeight: Double?) =
@@ -4984,7 +5160,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun sid(sid: JsonField<String>) = apply { this.sid = sid }
+            fun sid(sid: JsonField<String>) = apply {
+                this.sid = sid
+            }
 
             /**
              * The screen resolution as width x height in pixels. Ex: 1920x1080 Leading and trailing
@@ -4999,7 +5177,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun sr(sr: JsonField<String>) = apply { this.sr = sr }
+            fun sr(sr: JsonField<String>) = apply {
+                this.sr = sr
+            }
 
             /**
              * The title of the current page Leading and trailing whitespace is removed before
@@ -5014,7 +5194,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun title(title: JsonField<String>) = apply { this.title = title }
+            fun title(title: JsonField<String>) = apply {
+                this.title = title
+            }
 
             /**
              * The TikTok Click ID. Ex: ttclid123 Leading and trailing whitespace is removed before
@@ -5029,7 +5211,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ttclid(ttclid: JsonField<String>) = apply { this.ttclid = ttclid }
+            fun ttclid(ttclid: JsonField<String>) = apply {
+                this.ttclid = ttclid
+            }
 
             /**
              * The Trade Desk impression ID, captured from a configured ttd_impression_id URL
@@ -5063,7 +5247,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun twclid(twclid: JsonField<String>) = apply { this.twclid = twclid }
+            fun twclid(twclid: JsonField<String>) = apply {
+                this.twclid = twclid
+            }
 
             /**
              * The browser brands and full versions from User-Agent Client Hints, as brand;version
@@ -5078,7 +5264,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun uafvl(uafvl: JsonField<String>) = apply { this.uafvl = uafvl }
+            fun uafvl(uafvl: JsonField<String>) = apply {
+                this.uafvl = uafvl
+            }
 
             /**
              * The user agent of the browser Leading and trailing whitespace is removed before
@@ -5093,7 +5281,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun userAgent(userAgent: JsonField<String>) = apply { this.userAgent = userAgent }
+            fun userAgent(userAgent: JsonField<String>) = apply {
+                this.userAgent = userAgent
+            }
 
             /**
              * The UTM Campaign. The web SDK automatically captures this from the query params.
@@ -5125,7 +5315,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmContent(utmContent: JsonField<String>) = apply { this.utmContent = utmContent }
+            fun utmContent(utmContent: JsonField<String>) = apply {
+                this.utmContent = utmContent
+            }
 
             /**
              * The UTM ID. The web SDK automatically captures this from the query params. Non-string
@@ -5141,7 +5333,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmId(utmId: JsonField<String>) = apply { this.utmId = utmId }
+            fun utmId(utmId: JsonField<String>) = apply {
+                this.utmId = utmId
+            }
 
             /**
              * The UTM Medium. The web SDK automatically captures this from the query params.
@@ -5156,7 +5350,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmMedium(utmMedium: JsonField<String>) = apply { this.utmMedium = utmMedium }
+            fun utmMedium(utmMedium: JsonField<String>) = apply {
+                this.utmMedium = utmMedium
+            }
 
             /**
              * The UTM Name. The web SDK automatically captures this from the query params. Leading
@@ -5171,7 +5367,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmName(utmName: JsonField<String>) = apply { this.utmName = utmName }
+            fun utmName(utmName: JsonField<String>) = apply {
+                this.utmName = utmName
+            }
 
             /**
              * The UTM Source. The web SDK automatically captures this from the query params.
@@ -5186,7 +5384,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmSource(utmSource: JsonField<String>) = apply { this.utmSource = utmSource }
+            fun utmSource(utmSource: JsonField<String>) = apply {
+                this.utmSource = utmSource
+            }
 
             /**
              * The UTM Term. The web SDK automatically captures this from the query params. Leading
@@ -5201,7 +5401,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmTerm(utmTerm: JsonField<String>) = apply { this.utmTerm = utmTerm }
+            fun utmTerm(utmTerm: JsonField<String>) = apply {
+                this.utmTerm = utmTerm
+            }
 
             /**
              * The SDK version (e.g., web SDK or ingest-sdk-* via generated SDK headers) Leading and
@@ -5216,7 +5418,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun version(version: JsonField<String>) = apply { this.version = version }
+            fun version(version: JsonField<String>) = apply {
+                this.version = version
+            }
 
             /**
              * The Viant (Adelphic) Click ID, captured from the `viant_click_id` URL parameter
@@ -5270,7 +5474,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun wbraid(wbraid: JsonField<String>) = apply { this.wbraid = wbraid }
+            fun wbraid(wbraid: JsonField<String>) = apply {
+                this.wbraid = wbraid
+            }
 
             /** Whether the user is in a webview. Ex: true */
             fun webview(webview: Boolean?) = webview(JsonField.ofNullable(webview))
@@ -5289,7 +5495,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun webview(webview: JsonField<Boolean>) = apply { this.webview = webview }
+            fun webview(webview: JsonField<Boolean>) = apply {
+                this.webview = webview
+            }
 
             /** The Yelp Click ID from the landing URL, sent unchanged and unhashed. */
             fun ylpcid(ylpcid: String?) = ylpcid(JsonField.ofNullable(ylpcid))
@@ -5301,7 +5509,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ylpcid(ylpcid: JsonField<String>) = apply { this.ylpcid = ylpcid }
+            fun ylpcid(ylpcid: JsonField<String>) = apply {
+                this.ylpcid = ylpcid
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -5316,7 +5526,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -6027,10 +6239,9 @@ private constructor(
                  *
                  * Used for best match union deserialization.
                  */
-                internal fun validity(): Int =
-                    additionalProperties.count { (_, value) ->
-                        !value.isNull() && !value.isMissing()
-                    }
+                internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                    !value.isNull() && !value.isMissing()
+                }
 
                 override fun equals(other: Any?): Boolean {
                     if (this === other) {
@@ -6312,7 +6523,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -6359,8 +6572,9 @@ private constructor(
          *
          * Used for best match union deserialization.
          */
-        internal fun validity(): Int =
-            additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+        internal fun validity(): Int = additionalProperties.count { (_, value) ->
+            !value.isNull() && !value.isMissing()
+        }
 
         override fun equals(other: Any?): Boolean {
             if (this === other) {
@@ -6393,7 +6607,11 @@ private constructor(
             @JsonProperty("userAgent")
             @ExcludeMissing
             userAgent: JsonField<String> = JsonMissing.of(),
-        ) : this(ip, userAgent, mutableMapOf())
+        ) : this(
+            ip,
+            userAgent,
+            mutableMapOf(),
+        )
 
         /**
          * The end-user IP address (not the server IP).
@@ -6474,7 +6692,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun ip(ip: JsonField<String>) = apply { this.ip = ip }
+            fun ip(ip: JsonField<String>) = apply {
+                this.ip = ip
+            }
 
             /** The end-user User-Agent string (not the server UA). */
             fun userAgent(userAgent: String) = userAgent(JsonField.of(userAgent))
@@ -6486,7 +6706,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun userAgent(userAgent: JsonField<String>) = apply { this.userAgent = userAgent }
+            fun userAgent(userAgent: JsonField<String>) = apply {
+                this.userAgent = userAgent
+            }
 
             fun additionalProperties(additionalProperties: Map<String, JsonValue>) = apply {
                 this.additionalProperties.clear()
@@ -6501,7 +6723,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -6522,8 +6746,14 @@ private constructor(
              */
             fun build(): IdentityContext =
                 IdentityContext(
-                    checkRequired("ip", ip),
-                    checkRequired("userAgent", userAgent),
+                    checkRequired(
+                        "ip",
+                        ip,
+                    ),
+                    checkRequired(
+                        "userAgent",
+                        userAgent,
+                    ),
                     additionalProperties.toMutableMap(),
                 )
         }
@@ -8225,7 +8455,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun adId(adId: JsonField<String>) = apply { this.adId = adId }
+            fun adId(adId: JsonField<String>) = apply {
+                this.adId = adId
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun adct(adct: String?) = adct(JsonField.ofNullable(adct))
@@ -8237,7 +8469,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun adct(adct: JsonField<String>) = apply { this.adct = adct }
+            fun adct(adct: JsonField<String>) = apply {
+                this.adct = adct
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun admitadUid(admitadUid: String?) = admitadUid(JsonField.ofNullable(admitadUid))
@@ -8249,7 +8483,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun admitadUid(admitadUid: JsonField<String>) = apply { this.admitadUid = admitadUid }
+            fun admitadUid(admitadUid: JsonField<String>) = apply {
+                this.admitadUid = admitadUid
+            }
 
             fun adsetId(adsetId: String?) = adsetId(JsonField.ofNullable(adsetId))
 
@@ -8260,7 +8496,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun adsetId(adsetId: JsonField<String>) = apply { this.adsetId = adsetId }
+            fun adsetId(adsetId: JsonField<String>) = apply {
+                this.adsetId = adsetId
+            }
 
             fun affiliatlyV3(affiliatlyV3: String?) =
                 affiliatlyV3(JsonField.ofNullable(affiliatlyV3))
@@ -8285,7 +8523,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun alart(alart: JsonField<String>) = apply { this.alart = alart }
+            fun alart(alart: JsonField<String>) = apply {
+                this.alart = alart
+            }
 
             fun aleid(aleid: String?) = aleid(JsonField.ofNullable(aleid))
 
@@ -8296,7 +8536,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun aleid(aleid: JsonField<String>) = apply { this.aleid = aleid }
+            fun aleid(aleid: JsonField<String>) = apply {
+                this.aleid = aleid
+            }
 
             fun axwrt(axwrt: String?) = axwrt(JsonField.ofNullable(axwrt))
 
@@ -8307,7 +8549,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun axwrt(axwrt: JsonField<String>) = apply { this.axwrt = axwrt }
+            fun axwrt(axwrt: JsonField<String>) = apply {
+                this.axwrt = axwrt
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun basisCid(basisCid: String?) = basisCid(JsonField.ofNullable(basisCid))
@@ -8319,7 +8563,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun basisCid(basisCid: JsonField<String>) = apply { this.basisCid = basisCid }
+            fun basisCid(basisCid: JsonField<String>) = apply {
+                this.basisCid = basisCid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun beeswaxAuctionId(beeswaxAuctionId: String?) =
@@ -8345,7 +8591,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun campaignId(campaignId: JsonField<String>) = apply { this.campaignId = campaignId }
+            fun campaignId(campaignId: JsonField<String>) = apply {
+                this.campaignId = campaignId
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8360,7 +8608,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun city(city: JsonField<String>) = apply { this.city = city }
+            fun city(city: JsonField<String>) = apply {
+                this.city = city
+            }
 
             fun clickid(clickid: String?) = clickid(JsonField.ofNullable(clickid))
 
@@ -8371,7 +8621,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun clickid(clickid: JsonField<String>) = apply { this.clickid = clickid }
+            fun clickid(clickid: JsonField<String>) = apply {
+                this.clickid = clickid
+            }
 
             fun clid(clid: String?) = clid(JsonField.ofNullable(clid))
 
@@ -8382,7 +8634,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun clid(clid: JsonField<String>) = apply { this.clid = clid }
+            fun clid(clid: JsonField<String>) = apply {
+                this.clid = clid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun companyName(companyName: String?) = companyName(JsonField.ofNullable(companyName))
@@ -8414,7 +8668,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun consent(consent: JsonField<Consent>) = apply { this.consent = consent }
+            fun consent(consent: JsonField<Consent>) = apply {
+                this.consent = consent
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8429,7 +8685,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun country(country: JsonField<String>) = apply { this.country = country }
+            fun country(country: JsonField<String>) = apply {
+                this.country = country
+            }
 
             /**
              * Use at most 200 nonempty property keys and five object levels. Array contents do not
@@ -8478,7 +8736,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun dclid(dclid: JsonField<String>) = apply { this.dclid = dclid }
+            fun dclid(dclid: JsonField<String>) = apply {
+                this.dclid = dclid
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8493,7 +8753,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun email(email: JsonField<String>) = apply { this.email = email }
+            fun email(email: JsonField<String>) = apply {
+                this.email = email
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun epik(epik: String?) = epik(JsonField.ofNullable(epik))
@@ -8505,7 +8767,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun epik(epik: JsonField<String>) = apply { this.epik = epik }
+            fun epik(epik: JsonField<String>) = apply {
+                this.epik = epik
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8520,7 +8784,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun externalId(externalId: JsonField<String>) = apply { this.externalId = externalId }
+            fun externalId(externalId: JsonField<String>) = apply {
+                this.externalId = externalId
+            }
 
             fun fbc(fbc: String?) = fbc(JsonField.ofNullable(fbc))
 
@@ -8531,7 +8797,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun fbc(fbc: JsonField<String>) = apply { this.fbc = fbc }
+            fun fbc(fbc: JsonField<String>) = apply {
+                this.fbc = fbc
+            }
 
             fun fbclid(fbclid: String?) = fbclid(JsonField.ofNullable(fbclid))
 
@@ -8542,7 +8810,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun fbclid(fbclid: JsonField<String>) = apply { this.fbclid = fbclid }
+            fun fbclid(fbclid: JsonField<String>) = apply {
+                this.fbclid = fbclid
+            }
 
             fun fbp(fbp: String?) = fbp(JsonField.ofNullable(fbp))
 
@@ -8553,7 +8823,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun fbp(fbp: JsonField<String>) = apply { this.fbp = fbp }
+            fun fbp(fbp: JsonField<String>) = apply {
+                this.fbp = fbp
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8568,7 +8840,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun firstName(firstName: JsonField<String>) = apply { this.firstName = firstName }
+            fun firstName(firstName: JsonField<String>) = apply {
+                this.firstName = firstName
+            }
 
             fun gadSource(gadSource: String?) = gadSource(JsonField.ofNullable(gadSource))
 
@@ -8579,7 +8853,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gadSource(gadSource: JsonField<String>) = apply { this.gadSource = gadSource }
+            fun gadSource(gadSource: JsonField<String>) = apply {
+                this.gadSource = gadSource
+            }
 
             fun gbraid(gbraid: String?) = gbraid(JsonField.ofNullable(gbraid))
 
@@ -8590,7 +8866,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gbraid(gbraid: JsonField<String>) = apply { this.gbraid = gbraid }
+            fun gbraid(gbraid: JsonField<String>) = apply {
+                this.gbraid = gbraid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun gcRefId(gcRefId: String?) = gcRefId(JsonField.ofNullable(gcRefId))
@@ -8602,7 +8880,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gcRefId(gcRefId: JsonField<String>) = apply { this.gcRefId = gcRefId }
+            fun gcRefId(gcRefId: JsonField<String>) = apply {
+                this.gcRefId = gcRefId
+            }
 
             fun gclid(gclid: String?) = gclid(JsonField.ofNullable(gclid))
 
@@ -8613,7 +8893,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gclid(gclid: JsonField<String>) = apply { this.gclid = gclid }
+            fun gclid(gclid: JsonField<String>) = apply {
+                this.gclid = gclid
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8628,7 +8910,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun gender(gender: JsonField<String>) = apply { this.gender = gender }
+            fun gender(gender: JsonField<String>) = apply {
+                this.gender = gender
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun graid(graid: String?) = graid(JsonField.ofNullable(graid))
@@ -8640,7 +8924,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun graid(graid: JsonField<String>) = apply { this.graid = graid }
+            fun graid(graid: JsonField<String>) = apply {
+                this.graid = graid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun grclid(grclid: String?) = grclid(JsonField.ofNullable(grclid))
@@ -8652,7 +8938,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun grclid(grclid: JsonField<String>) = apply { this.grclid = grclid }
+            fun grclid(grclid: JsonField<String>) = apply {
+                this.grclid = grclid
+            }
 
             fun imRef(imRef: String?) = imRef(JsonField.ofNullable(imRef))
 
@@ -8663,7 +8951,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun imRef(imRef: JsonField<String>) = apply { this.imRef = imRef }
+            fun imRef(imRef: JsonField<String>) = apply {
+                this.imRef = imRef
+            }
 
             /**
              * The IP address of the user Leading and trailing whitespace is removed before
@@ -8678,7 +8968,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun ip(ip: JsonField<String>) = apply { this.ip = ip }
+            fun ip(ip: JsonField<String>) = apply {
+                this.ip = ip
+            }
 
             fun irclickid(irclickid: String?) = irclickid(JsonField.ofNullable(irclickid))
 
@@ -8689,7 +8981,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun irclickid(irclickid: JsonField<String>) = apply { this.irclickid = irclickid }
+            fun irclickid(irclickid: JsonField<String>) = apply {
+                this.irclickid = irclickid
+            }
 
             /** Any JSON value: string, number, boolean, array, object, or null. */
             fun isBot(isBot: IsBot?) = isBot(JsonField.ofNullable(isBot))
@@ -8701,7 +8995,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun isBot(isBot: JsonField<IsBot>) = apply { this.isBot = isBot }
+            fun isBot(isBot: JsonField<IsBot>) = apply {
+                this.isBot = isBot
+            }
 
             /** Alias for calling [isBot] with `IsBot.ofString(string)`. */
             fun isBot(string: String) = isBot(IsBot.ofString(string))
@@ -8729,7 +9025,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun jobTitle(jobTitle: JsonField<String>) = apply { this.jobTitle = jobTitle }
+            fun jobTitle(jobTitle: JsonField<String>) = apply {
+                this.jobTitle = jobTitle
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun katalysOfferId(katalysOfferId: String?) =
@@ -8789,7 +9087,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun lastName(lastName: JsonField<String>) = apply { this.lastName = lastName }
+            fun lastName(lastName: JsonField<String>) = apply {
+                this.lastName = lastName
+            }
 
             fun liFatId(liFatId: String?) = liFatId(JsonField.ofNullable(liFatId))
 
@@ -8800,7 +9100,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun liFatId(liFatId: JsonField<String>) = apply { this.liFatId = liFatId }
+            fun liFatId(liFatId: JsonField<String>) = apply {
+                this.liFatId = liFatId
+            }
 
             fun msclkid(msclkid: String?) = msclkid(JsonField.ofNullable(msclkid))
 
@@ -8811,7 +9113,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun msclkid(msclkid: JsonField<String>) = apply { this.msclkid = msclkid }
+            fun msclkid(msclkid: JsonField<String>) = apply {
+                this.msclkid = msclkid
+            }
 
             fun ndclid(ndclid: String?) = ndclid(JsonField.ofNullable(ndclid))
 
@@ -8822,7 +9126,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ndclid(ndclid: JsonField<String>) = apply { this.ndclid = ndclid }
+            fun ndclid(ndclid: JsonField<String>) = apply {
+                this.ndclid = ndclid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun obClickId(obClickId: String?) = obClickId(JsonField.ofNullable(obClickId))
@@ -8834,7 +9140,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun obClickId(obClickId: JsonField<String>) = apply { this.obClickId = obClickId }
+            fun obClickId(obClickId: JsonField<String>) = apply {
+                this.obClickId = obClickId
+            }
 
             fun oppref(oppref: String?) = oppref(JsonField.ofNullable(oppref))
 
@@ -8845,7 +9153,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun oppref(oppref: JsonField<String>) = apply { this.oppref = oppref }
+            fun oppref(oppref: JsonField<String>) = apply {
+                this.oppref = oppref
+            }
 
             /** Any JSON value: string, number, boolean, array, object, or null. */
             fun phoneNumber(phoneNumber: PhoneNumber?) =
@@ -8888,7 +9198,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun qclid(qclid: JsonField<String>) = apply { this.qclid = qclid }
+            fun qclid(qclid: JsonField<String>) = apply {
+                this.qclid = qclid
+            }
 
             fun rdtCid(rdtCid: String?) = rdtCid(JsonField.ofNullable(rdtCid))
 
@@ -8899,7 +9211,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun rdtCid(rdtCid: JsonField<String>) = apply { this.rdtCid = rdtCid }
+            fun rdtCid(rdtCid: JsonField<String>) = apply {
+                this.rdtCid = rdtCid
+            }
 
             fun referrer(referrer: String?) = referrer(JsonField.ofNullable(referrer))
 
@@ -8910,7 +9224,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun referrer(referrer: JsonField<String>) = apply { this.referrer = referrer }
+            fun referrer(referrer: JsonField<String>) = apply {
+                this.referrer = referrer
+            }
 
             fun referringDomain(referringDomain: String?) =
                 referringDomain(JsonField.ofNullable(referringDomain))
@@ -8936,7 +9252,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun renshuUid(renshuUid: JsonField<String>) = apply { this.renshuUid = renshuUid }
+            fun renshuUid(renshuUid: JsonField<String>) = apply {
+                this.renshuUid = renshuUid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun sacid(sacid: String?) = sacid(JsonField.ofNullable(sacid))
@@ -8948,7 +9266,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun sacid(sacid: JsonField<String>) = apply { this.sacid = sacid }
+            fun sacid(sacid: JsonField<String>) = apply {
+                this.sacid = sacid
+            }
 
             fun sccid(sccid: String?) = sccid(JsonField.ofNullable(sccid))
 
@@ -8959,7 +9279,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun sccid(sccid: JsonField<String>) = apply { this.sccid = sccid }
+            fun sccid(sccid: JsonField<String>) = apply {
+                this.sccid = sccid
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8974,7 +9296,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun sid(sid: JsonField<String>) = apply { this.sid = sid }
+            fun sid(sid: JsonField<String>) = apply {
+                this.sid = sid
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -8989,7 +9313,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun state(state: JsonField<String>) = apply { this.state = state }
+            fun state(state: JsonField<String>) = apply {
+                this.state = state
+            }
 
             fun ttclid(ttclid: String?) = ttclid(JsonField.ofNullable(ttclid))
 
@@ -9000,7 +9326,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ttclid(ttclid: JsonField<String>) = apply { this.ttclid = ttclid }
+            fun ttclid(ttclid: JsonField<String>) = apply {
+                this.ttclid = ttclid
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun ttdImpressionId(ttdImpressionId: String?) =
@@ -9026,7 +9354,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun twclid(twclid: JsonField<String>) = apply { this.twclid = twclid }
+            fun twclid(twclid: JsonField<String>) = apply {
+                this.twclid = twclid
+            }
 
             fun userAgent(userAgent: String?) = userAgent(JsonField.ofNullable(userAgent))
 
@@ -9037,7 +9367,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun userAgent(userAgent: JsonField<String>) = apply { this.userAgent = userAgent }
+            fun userAgent(userAgent: JsonField<String>) = apply {
+                this.userAgent = userAgent
+            }
 
             fun userAgentFullList(userAgentFullList: String?) =
                 userAgentFullList(JsonField.ofNullable(userAgentFullList))
@@ -9083,7 +9415,9 @@ private constructor(
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmContent(utmContent: JsonField<String>) = apply { this.utmContent = utmContent }
+            fun utmContent(utmContent: JsonField<String>) = apply {
+                this.utmContent = utmContent
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -9098,7 +9432,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmMedium(utmMedium: JsonField<String>) = apply { this.utmMedium = utmMedium }
+            fun utmMedium(utmMedium: JsonField<String>) = apply {
+                this.utmMedium = utmMedium
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -9113,7 +9449,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmName(utmName: JsonField<String>) = apply { this.utmName = utmName }
+            fun utmName(utmName: JsonField<String>) = apply {
+                this.utmName = utmName
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -9128,7 +9466,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmSource(utmSource: JsonField<String>) = apply { this.utmSource = utmSource }
+            fun utmSource(utmSource: JsonField<String>) = apply {
+                this.utmSource = utmSource
+            }
 
             /**
              * Non-string input is converted to text before validation; clients should send a
@@ -9143,7 +9483,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun utmTerm(utmTerm: JsonField<String>) = apply { this.utmTerm = utmTerm }
+            fun utmTerm(utmTerm: JsonField<String>) = apply {
+                this.utmTerm = utmTerm
+            }
 
             /** Leading and trailing whitespace is removed before validation. */
             fun viantClickId(viantClickId: String?) =
@@ -9184,7 +9526,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun wbraid(wbraid: JsonField<String>) = apply { this.wbraid = wbraid }
+            fun wbraid(wbraid: JsonField<String>) = apply {
+                this.wbraid = wbraid
+            }
 
             fun ylpcid(ylpcid: String?) = ylpcid(JsonField.ofNullable(ylpcid))
 
@@ -9195,7 +9539,9 @@ private constructor(
              * This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
-            fun ylpcid(ylpcid: JsonField<String>) = apply { this.ylpcid = ylpcid }
+            fun ylpcid(ylpcid: JsonField<String>) = apply {
+                this.ylpcid = ylpcid
+            }
 
             /** Any JSON value: string, number, boolean, array, object, or null. */
             fun zip(zip: Zip?) = zip(JsonField.ofNullable(zip))
@@ -9207,7 +9553,9 @@ private constructor(
              * method is primarily for setting the field to an undocumented or not yet supported
              * value.
              */
-            fun zip(zip: JsonField<Zip>) = apply { this.zip = zip }
+            fun zip(zip: JsonField<Zip>) = apply {
+                this.zip = zip
+            }
 
             /** Alias for calling [zip] with `Zip.ofString(string)`. */
             fun zip(string: String) = zip(Zip.ofString(string))
@@ -9237,7 +9585,9 @@ private constructor(
                 this.additionalProperties.putAll(additionalProperties)
             }
 
-            fun removeAdditionalProperty(key: String) = apply { additionalProperties.remove(key) }
+            fun removeAdditionalProperty(key: String) = apply {
+                additionalProperties.remove(key)
+            }
 
             fun removeAllAdditionalProperties(keys: Set<String>) = apply {
                 keys.forEach(::removeAdditionalProperty)
@@ -9613,8 +9963,9 @@ private constructor(
              *
              * Used for best match union deserialization.
              */
-            internal fun validity(): Int =
-                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+            internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                !value.isNull() && !value.isMissing()
+            }
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -9730,8 +10081,9 @@ private constructor(
              *
              * Used for best match union deserialization.
              */
-            internal fun validity(): Int =
-                additionalProperties.count { (_, value) -> !value.isNull() && !value.isMissing() }
+            internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                !value.isNull() && !value.isMissing()
+            }
 
             override fun equals(other: Any?): Boolean {
                 if (this === other) {
@@ -10117,10 +10469,9 @@ private constructor(
                  *
                  * Used for best match union deserialization.
                  */
-                internal fun validity(): Int =
-                    additionalProperties.count { (_, value) ->
-                        !value.isNull() && !value.isMissing()
-                    }
+                internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                    !value.isNull() && !value.isMissing()
+                }
 
                 override fun equals(other: Any?): Boolean {
                     if (this === other) {
@@ -10509,10 +10860,9 @@ private constructor(
                  *
                  * Used for best match union deserialization.
                  */
-                internal fun validity(): Int =
-                    additionalProperties.count { (_, value) ->
-                        !value.isNull() && !value.isMissing()
-                    }
+                internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                    !value.isNull() && !value.isMissing()
+                }
 
                 override fun equals(other: Any?): Boolean {
                     if (this === other) {
@@ -10899,10 +11249,9 @@ private constructor(
                  *
                  * Used for best match union deserialization.
                  */
-                internal fun validity(): Int =
-                    additionalProperties.count { (_, value) ->
-                        !value.isNull() && !value.isMissing()
-                    }
+                internal fun validity(): Int = additionalProperties.count { (_, value) ->
+                    !value.isNull() && !value.isMissing()
+                }
 
                 override fun equals(other: Any?): Boolean {
                     if (this === other) {
