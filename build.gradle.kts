@@ -17,7 +17,7 @@ repositories {
 
 allprojects {
     group = "com.oursprivacy"
-    version = "1.33.0" // x-release-please-version
+    version = "2.0.0" // x-release-please-version
 }
 
 subprojects {
