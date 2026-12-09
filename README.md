@@ -2,8 +2,8 @@
 
 <!-- x-release-please-start-version -->
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.oursprivacy/ours-privacy-kotlin)](https://central.sonatype.com/artifact/com.oursprivacy/ours-privacy-kotlin/1.33.0)
-[![javadoc](https://javadoc.io/badge2/com.oursprivacy/ours-privacy-kotlin/javadoc.svg)](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.33.0)
+[![Maven Central](https://img.shields.io/maven-central/v/com.oursprivacy/ours-privacy-kotlin)](https://central.sonatype.com/artifact/com.oursprivacy/ours-privacy-kotlin/2.0.0)
+[![javadoc](https://javadoc.io/badge2/com.oursprivacy/ours-privacy-kotlin/javadoc.svg)](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/2.0.0)
 
 <!-- x-release-please-end -->
 
@@ -13,7 +13,7 @@ It is generated with [Stainless](https://www.stainless.com/).
 
 <!-- x-release-please-start-version -->
 
-The REST API documentation can be found on [docs.oursprivacy.com](https://docs.oursprivacy.com). KDocs are available on [javadoc.io](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/1.33.0).
+The REST API documentation can be found on [docs.oursprivacy.com](https://docs.oursprivacy.com). KDocs are available on [javadoc.io](https://javadoc.io/doc/com.oursprivacy/ours-privacy-kotlin/2.0.0).
 
 <!-- x-release-please-end -->
 
@@ -28,7 +28,7 @@ See the [SDK guide](https://docs.oursprivacy.com/docs/kotlin) and the runnable c
 ### Gradle
 
 ```kotlin
-implementation("com.oursprivacy:ours-privacy-kotlin:1.33.0")
+implementation("com.oursprivacy:ours-privacy-kotlin:2.0.0")
 ```
 
 ### Maven
@@ -37,7 +37,7 @@ implementation("com.oursprivacy:ours-privacy-kotlin:1.33.0")
 <dependency>
   <groupId>com.oursprivacy</groupId>
   <artifactId>ours-privacy-kotlin</artifactId>
-  <version>1.33.0</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 
@@ -45,7 +45,9 @@ implementation("com.oursprivacy:ours-privacy-kotlin:1.33.0")
 
 ## Requirements
 
-This library requires Java 8 or later.
+This library requires Java 8 or later. Kotlin projects need Kotlin 2.2 or later.
+
+Version 2.0.0 raised the minimum Kotlin version from 1.8 to 2.2. Projects on Kotlin 1.x can keep using the 1.x releases.
 
 ## Usage
 
