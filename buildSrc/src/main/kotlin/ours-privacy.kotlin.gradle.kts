@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
@@ -14,16 +12,12 @@ repositories {
 }
 
 kotlin {
-    // Kotlin 2.3+ no longer emits Kotlin 1.8 metadata. Use the supported Build Tools API
-    // to keep the SDK compiler independent of the Gradle/plugin toolchain.
-    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion.set("2.2.21")
-
     jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(21))
     }
 
-    coreLibrariesVersion = "1.8.0"
+    // Consumers need Kotlin 2.2 or later: the oldest language version Kotlin 2.5 still accepts.
+    coreLibrariesVersion = "2.2.0"
 
     compilerOptions {
         freeCompilerArgs = listOf(
@@ -33,8 +27,8 @@ kotlin {
             "-Xwarning-level=DEPRECATION:disabled",
         )
         jvmTarget.set(JvmTarget.JVM_1_8)
-        languageVersion.set(KotlinVersion.KOTLIN_1_8)
-        apiVersion.set(KotlinVersion.KOTLIN_1_8)
+        languageVersion.set(KotlinVersion.KOTLIN_2_2)
+        apiVersion.set(KotlinVersion.KOTLIN_2_2)
     }
 }
 

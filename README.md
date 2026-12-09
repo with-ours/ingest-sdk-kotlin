@@ -43,7 +43,9 @@ implementation("com.oursprivacy:ours-privacy-kotlin:1.33.0")
 
 ## Requirements
 
-This library requires Java 8 or later.
+This library requires Java 8 or later. Kotlin projects need Kotlin 2.2 or later.
+
+Version 2.0.0 raised the minimum Kotlin version from 1.8 to 2.2. Projects on Kotlin 1.x can keep using the 1.x releases.
 
 ## Usage
 
