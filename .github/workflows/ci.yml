@@ -63,7 +63,7 @@ jobs:
       - name: Verify documentation and publication artifacts
         run: ./gradlew publishAllPublicationsToLocalFileSystemRepository :dokkaGenerate -PpublishLocal
 
-      - name: Verify Kotlin 1.8 and Java 8 consumers
+      - name: Verify Kotlin 2.2 and Java 8 consumers
         run: ./gradlew -p compatibility check
 
   test-matrix:
