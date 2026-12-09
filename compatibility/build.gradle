@@ -20,8 +20,8 @@ configurations {
 def sdkVersion = new JsonSlurper().parse(file('../.release-please-manifest.json'))['.']
 dependencies {
     implementation "com.oursprivacy:ours-privacy-kotlin:$sdkVersion"
-    // Compile a real consumer with the oldest supported Kotlin line, independently of buildSrc.
-    kotlinCompiler 'org.jetbrains.kotlin:kotlin-compiler-embeddable:1.8.22'
+    // Compile a real consumer with the oldest supported Kotlin release, independently of buildSrc.
+    kotlinCompiler 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.2.0'
 }
 
 java {
@@ -38,7 +38,7 @@ def compileKotlinConsumer = tasks.register('compileKotlinConsumer', JavaExec) {
     doFirst {
         kotlinClasses.get().asFile.mkdirs()
         args = ['-no-stdlib', '-no-reflect', '-jvm-target', '1.8',
-                '-language-version', '1.8', '-api-version', '1.8',
+                '-language-version', '2.2', '-api-version', '2.2',
                 '-classpath', configurations.runtimeClasspath.asPath,
                 '-d', kotlinClasses.get().asFile.absolutePath,
                 file('src/main/kotlin/Consumer.kt').absolutePath]
@@ -62,10 +62,22 @@ def javaConsumer = tasks.register('runJavaConsumer', JavaExec) {
 def verifyBytecode = tasks.register('verifySdkBytecode') {
     inputs.files(configurations.runtimeClasspath)
     doLast {
+        def kotlinModules = 0
         configurations.runtimeClasspath.resolvedConfiguration.resolvedArtifacts
             .findAll { it.moduleVersion.id.group == 'com.oursprivacy' }
             .each { artifact ->
                 new ZipFile(artifact.file).withCloseable { zip ->
+                    // Kotlin metadata newer than 2.2 would need a newer consumer compiler.
+                    def modules = zip.entries().findAll { it.name ==~ /META-INF\/.*\.kotlin_module/ }
+                    kotlinModules += modules.size()
+                    modules.each { entry ->
+                        zip.getInputStream(entry).withCloseable { stream ->
+                            def header = new DataInputStream(stream)
+                            def version = (1..header.readInt()).collect { header.readInt() }
+                            assert version[0] < 2 || (version[0] == 2 && version[1] <= 2) :
+                                "$artifact: $entry has Kotlin metadata $version, newer than 2.2"
+                        }
+                    }
                     zip.entries().findAll { it.name.endsWith('.class') }.each { entry ->
                         zip.getInputStream(entry).withCloseable { stream ->
                             def header = new DataInputStream(stream)
@@ -76,6 +88,7 @@ def verifyBytecode = tasks.register('verifySdkBytecode') {
                     }
                 }
             }
+        assert kotlinModules > 0 : 'no Kotlin module metadata in the SDK artifacts'
     }
 }
 

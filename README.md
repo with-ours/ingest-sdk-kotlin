@@ -803,12 +803,10 @@ We are keen for your feedback; please open an [issue](https://www.github.com/wit
 
 ## Building from source
 
-Use JDK 21 to run the checked-in Gradle wrapper. The SDK still targets Java 8 and
-Kotlin 1.8; the build uses a separate Kotlin 2.2 compiler to retain Kotlin 1.8 metadata
-while the build plugins use a newer Kotlin version.
+Use JDK 21 to run the checked-in Gradle wrapper. The SDK targets Java 8 and Kotlin 2.2.
 
 Run `./scripts/lint`, `./scripts/build`, and `./scripts/test`. To also verify the
-documentation, local Maven artifacts, and Kotlin 1.8 / Java 8 consumers, install a
+documentation, local Maven artifacts, and Kotlin 2.2 / Java 8 consumers, install a
 JDK 8 alongside JDK 21 and run:
 
 ```sh
@@ -818,4 +816,4 @@ JDK 8 alongside JDK 21 and run:
 
 These commands publish only to `build/local-maven-repo` and require no signing or
 Maven Central credentials. The consumer checks resolve the published SDK artifacts,
-compile with Kotlin 1.8.22 and Java 8 API restrictions, and execute on Java 8.
+compile with Kotlin 2.2.0 and Java 8 API restrictions, and execute on Java 8.

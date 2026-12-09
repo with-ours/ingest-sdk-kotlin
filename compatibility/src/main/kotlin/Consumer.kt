@@ -14,5 +14,5 @@ fun main() {
     } finally {
         client.close()
     }
-    println("Kotlin 1.8 consumer passed on Java 8")
+    println("Kotlin 2.2 consumer passed on Java 8")
 }
