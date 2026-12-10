@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 (2026-12-09)
+
+Full Changelog: [v1.33.0...v2.0.0](https://github.com/with-ours/ingest-sdk-kotlin/compare/v1.33.0...v2.0.0)
+
+### Features
+
+* **api:** API update.
 ## 1.33.0 (2026-12-01)
 
 Full Changelog: [v1.32.0...v1.33.0](https://github.com/with-ours/ingest-sdk-kotlin/compare/v1.32.0...v1.33.0)
