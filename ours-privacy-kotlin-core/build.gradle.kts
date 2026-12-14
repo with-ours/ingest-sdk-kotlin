@@ -42,8 +42,8 @@ val wiremockJar = tasks.register<ShadowJar>("wiremockJar") {
 
 dependencies {
     wiremockServer("org.wiremock:wiremock-jetty12:3.13.2")
-    wiremockServer(platform("org.eclipse.jetty:jetty-bom:12.1.15"))
-    wiremockServer(platform("org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.15"))
+    wiremockServer(platform("org.eclipse.jetty:jetty-bom:12.1.16"))
+    wiremockServer(platform("org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.16"))
     wiremockServer(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
     constraints {
         add(wiremockServer.name, "com.github.jknack:handlebars:4.5.8")
