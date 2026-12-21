@@ -56,14 +56,14 @@ dependencies {
 }
 
 dependencies {
-    api("com.fasterxml.jackson.core:jackson-core:2.18.12")
-    api("com.fasterxml.jackson.core:jackson-databind:2.18.12")
+    api("com.fasterxml.jackson.core:jackson-core:2.18.13")
+    api("com.fasterxml.jackson.core:jackson-databind:2.18.13")
     api("com.google.errorprone:error_prone_annotations:2.53.0")
 
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.18.12")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.12")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.12")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.12")
+    implementation("com.fasterxml.jackson.core:jackson-annotations:2.18.13")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.13")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.13")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.13")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
 
     testImplementation(kotlin("test"))
