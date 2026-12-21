@@ -50,6 +50,7 @@ updates:
   directories:
   - /ours-privacy-kotlin-core
   - /ours-privacy-kotlin-client-okhttp
+  - /ours-privacy-kotlin-proguard-test
   schedule:
     interval: weekly
     day: monday
@@ -71,7 +72,7 @@ updates:
   - dependency-name: '*'
     update-types:
     - version-update:semver-major
-  # Published floors that keep Kotlin 1.8 consumers working; CI tests the
+  # Versions the SDK publishes to consumers, raised by hand. CI tests the
   # Jackson versions named in its matrix.
   - dependency-name: com.fasterxml.jackson.*
   - dependency-name: org.jetbrains.kotlinx:kotlinx-coroutines-core

@@ -44,26 +44,26 @@ dependencies {
     wiremockServer("org.wiremock:wiremock-jetty12:3.13.2")
     wiremockServer(platform("org.eclipse.jetty:jetty-bom:12.1.16"))
     wiremockServer(platform("org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.16"))
-    wiremockServer(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
+    wiremockServer(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
     constraints {
-        add(wiremockServer.name, "com.github.jknack:handlebars:4.5.8")
+        add(wiremockServer.name, "com.github.jknack:handlebars:4.6.1")
         add(wiremockServer.name, "org.apache.commons:commons-lang3:3.22.0")
-        add(wiremockServer.name, "org.apache.httpcomponents.client5:httpclient5:5.6.5")
-        add(wiremockServer.name, "org.apache.httpcomponents.core5:httpcore5:5.5")
-        add(wiremockServer.name, "org.apache.httpcomponents.core5:httpcore5-h2:5.5")
+        add(wiremockServer.name, "org.apache.httpcomponents.client5:httpclient5:5.6.6")
+        add(wiremockServer.name, "org.apache.httpcomponents.core5:httpcore5:5.5.1")
+        add(wiremockServer.name, "org.apache.httpcomponents.core5:httpcore5-h2:5.5.1")
         add(wiremockServer.name, "net.minidev:json-smart:2.6.1")
     }
 }
 
 dependencies {
-    api("com.fasterxml.jackson.core:jackson-core:2.18.12")
-    api("com.fasterxml.jackson.core:jackson-databind:2.18.12")
+    api("com.fasterxml.jackson.core:jackson-core:2.18.13")
+    api("com.fasterxml.jackson.core:jackson-databind:2.18.13")
     api("com.google.errorprone:error_prone_annotations:2.53.0")
 
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.18.12")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.12")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.12")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.12")
+    implementation("com.fasterxml.jackson.core:jackson-annotations:2.18.13")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.13")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.13")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.13")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
 
     testImplementation(kotlin("test"))
