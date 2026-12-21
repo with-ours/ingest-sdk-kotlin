@@ -1,14 +1,14 @@
 buildscript {
     dependencies {
         // Dokka's Jackson parser also needs the security fixes used by the SDK.
-        classpath(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
+        classpath(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
     }
 }
 
 plugins {
     // Lets the root project read Maven BOMs such as jackson-bom as platforms.
     `jvm-ecosystem`
-    id("org.jetbrains.dokka") version "2.3.0"
+    id("org.jetbrains.dokka") version "2.3.1"
 }
 
 repositories {
@@ -40,7 +40,7 @@ allprojects {
     plugins.withId("org.jetbrains.dokka") {
         dependencies {
             // The Dokka worker has its own classpath, which the buildscript platform above doesn't reach.
-            "dokkaHtmlGeneratorRuntime"(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
+            "dokkaHtmlGeneratorRuntime"(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
         }
     }
 }
