@@ -46,7 +46,7 @@ dependencies {
     wiremockServer(platform("org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.16"))
     wiremockServer(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
     constraints {
-        add(wiremockServer.name, "com.github.jknack:handlebars:4.6.0")
+        add(wiremockServer.name, "com.github.jknack:handlebars:4.6.1")
         add(wiremockServer.name, "org.apache.commons:commons-lang3:3.22.0")
         add(wiremockServer.name, "org.apache.httpcomponents.client5:httpclient5:5.6.6")
         add(wiremockServer.name, "org.apache.httpcomponents.core5:httpcore5:5.5.1")
